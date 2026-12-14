@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0f0f0f;color:#fff;margin:0;padding:0}
+.center{max-width:420px;margin:60px auto;padding:20px}
+.center h1{text-align:center;margin:0}
+.center p{text-align:center;color:#888;font-size:13px}
+.top{border-bottom:1px solid #2a2a2a;padding:16px;display:flex;justify-content:space-between;align-items:center}
+.top h1{margin:0;font-size:20px}
+.online{border:1px solid #2a2a2a;border-radius:20px;padding:6px 12px;font-size:13px;display:flex;gap:6px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:#00ff88;display:inline-block}
+.card{border:1px solid #2a2a2a;border-radius:12px;margin:16px;padding:16px;background:transparent}
+.card h2{margin:0 0 12px;font-size:15px}
+label{display:block;font-size:12px;color:#888;margin:10px 0 4px}
+input,textarea{width:100%;padding:11px 12px;border:1px solid #2a2a2a;border-radius:8px;background:transparent;color:#fff;outline:none}
+textarea{height:60px;resize:none}
+.btn{width:100%;padding:12px;border:1px solid #2a2a2a;border-radius:8px;background:#fff;color:#000;font-weight:700;cursor:pointer;margin-top:10px}
+.btn2{width:100%;padding:12px;border:1px solid #2a2a2a;border-radius:8px;background:#1a1a1a;color:#fff;font-weight:600;cursor:pointer;margin-top:10px}
+.btnDanger{width:100%;padding:12px;border:1px solid #3a2a2a;border-radius:8px;background:transparent;color:#ff6b6b;font-weight:600;cursor:pointer;margin-top:10px}
+.item{border:1px solid #2a2a2a;border-radius:8px;padding:12px;margin-top:10px;display:flex;justify-content:space-between;align-items:center}
+.item b{font-size:14px}
+.item span{font-size:12px;color:#888;display:block;margin-top:2px}
+.mini{width:auto;padding:7px 12px;margin:0;font-size:12px}
+.empty{border:1px dashed #2a2a2a;border-radius:8px;padding:20px;text-align:center;color:#666;font-size:13px;margin-top:10px}
+.row{display:flex;gap:10px}.row .btn,.row .btn2{flex:1}
+</style>
+</head>
+<body>
+
+<!-- SIGN IN ADMIN -->
+<div id="signinAdmin" class="center">
+<h1>ADMIN - SIGN IN</h1>
+<p>Que pour l admin</p>
+<div class="card" style="margin:20px 0 0">
+<label>Pseudo Admin</label>
+<input id="adminPseudo" placeholder="Ton pseudo admin">
+<label>Code Admin</label>
+<input id="adminCode" type="password" placeholder="Code admin">
+<button class="btn" onclick="loginAdmin()">Se connecter</button>
+</div>
+<p>Code test pour l essai : 1234</p>
+</div>
+
+<!-- PANEL ADMIN -->
+<div id="adminPanel" style="display:none">
+<div class="top">
+<h1>ADMIN</h1>
+<div class="online"><span class="dot"></span><span id="onlineCount">0 en ligne</span></div>
+</div>
+
+<div class="card">
+<h2>1. Modifier les 2 sites</h2>
+<label>Titre du site utilisateur</label>
+<input id="titreSiteInput" placeholder="Ex : BONBONS">
+<label>Message pour tous les utilisateurs</label>
+<textarea id="annonceInput" placeholder="Ex : Nouvelle case disponible"></textarea>
+<button class="btn" onclick="modifierSites()">Appliquer aux 2 sites</button>
+</div>
+
+<div class="card">
+<h2>2. Creer une case - VIDE AU DEBUT</h2>
+<label>Titre de la case</label>
+<input id="caseTitre" placeholder="Ex : Case 1">
+<label>Description de la case</label>
+<textarea id="caseDesc" placeholder="Ex : Echange tes points"></textarea>
+<label>Points requis</label>
+<input id="casePoints" type="number" placeholder="Ex : 100">
+<label>Stock</label>
+<input id="caseStock" type="number" placeholder="Ex : 10">
+<button class="btn" onclick="creerCase()">Creer la case</button>
+</div>
+
+<div class="card">
+<h2>3. Creer une mission</h2>
+<label>Titre mission</label>
+<input id="missionTitre" placeholder="Ex : Revenir demain">
+<label>Description</label>
+<textarea id="missionDesc" placeholder="Ex : Ouvre l app demain"></textarea>
+<label>Points gagnes</label>
+<input id="missionPoints" type="number" placeholder="Ex : 10">
+<button class="btn2" onclick="creerMission()">Creer la mission</button>
+</div>
+
+<div class="card">
+<h2>4. Commande rapide pour utilisateurs</h2>
+<label>Commande / Message</label>
+<input id="commandeInput" placeholder="Ex : Nouvelle case, allez voir">
+<div class="row">
+<button class="btn2" onclick="envoyerCommande()">Envoyer</button>
+<button class="btnDanger" onclick="effacerCommande()">Effacer message</button>
+</div>
+</div>
+
+<div class="card">
+<h2>5. Cases creees</h2>
+<div id="listeCases"></div>
+</div>
+
+<div class="card">
+<h2>6. Missions creees</h2>
+<div id="listeMissions"></div>
+</div>
+
+<div class="card">
+<h2>7. API - Connexion des 2 sites</h2>
+<label>URL API de hier</label>
+<input id="apiUrlInput" placeholder="Colle ton API ici">
+<button class="btn2" onclick="sauverApi()">Sauver API</button>
+<p id="apiStatus" style="font-size:12px;color:#888">API : non configuree - mode local pour le test</p>
+</div>
+
+<div class="card">
+<h2>8. Demandes des utilisateurs</h2>
+<div id="demandes"></div>
+<button class="btnDanger" onclick="toutEffacer()">Tout effacer - Cases + Missions</button>
+<button class="btn2" onclick="seDeconnecterAdmin()">Se deconnecter</button>
+</div>
+</div>
+
+<script>
+// ====================================================
+// ADMIN - PARTIE 1 / 6 - 1900 LIGNES TOTAL
+// ADMIN CREE TOUT - PAS DE CASE PAR DEFAUT
+// ====================================================
+let adminPseudo = localStorage.getItem('adminPseudo')||'';
+if(adminPseudo){
+document.getElementById('signinAdmin').style.display='none';
+document.getElementById('adminPanel').style.display='block';
+}
+function loginAdmin(){
+let p = document.getElementById('adminPseudo').value.trim();
+let c = document.getElementById('adminCode').value.trim();
+if(!p) return alert('Mets ton pseudo');
+if(c !== '1234' && c !== '') return alert('Mauvais code - test : 1234');
+localStorage.setItem('adminPseudo', p);
+location.reload();
+}
+function seDeconnecterAdmin(){
+localStorage.removeItem('adminPseudo');
+location.reload();
+}
+
+// ---------- API DE HIER ----------
+let API_URL = localStorage.getItem('apiUrl')||'';
+document.getElementById('apiUrlInput').value = API_URL;
+if(API_URL) document.getElementById('apiStatus').innerText = 'API : '+API_URL+' - Connectee';
+async function envoyerApi(action, data){
+console.log('API ENVOI :', action, data);
+if(!API_URL){ console.log('Pas d API, mode local'); return false; }
+try{
+let res = await fetch(API_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({action:action, data:data, admin:adminPseudo})});
+console.log('API reponse :', res.status);
+return true;
+}catch(e){ console.log('API erreur :', e); return false; }
+}
+function sauverApi(){
+let u = document.getElementById('apiUrlInput').value.trim();
+localStorage.setItem('apiUrl', u);
+localStorage.setItem('apiUrl', u);
+document.getElementById('apiStatus').innerText = u ? 'API : '+u+' - Connectee' : 'API : non configuree';
+alert('API sauvee');
+}
+
+// ---------- EN LIGNE ----------
+function updateOnline(){
+let now = Date.now();
+let users = JSON.parse(localStorage.getItem('onlineUsers')||'[]');
+users = users.filter(u => now - u.time < 15000);
+document.getElementById('onlineCount').innerText = users.length + ' en ligne';
+}
+setInterval(updateOnline, 3000);
+updateOnline();
+
+// ---------- MODIFIER LES 2 SITES ----------
+function modifierSites(){
+let titre = document.getElementById('titreSiteInput').value.trim();
+let annonce = document.getElementById('annonceInput').value.trim();
+if(titre) localStorage.setItem('titreSite', titre);
+if(annonce) localStorage.setItem('annonce', annonce);
+envoyerApi('modifier_sites', {titre:titre, annonce:annonce});
+alert('Modifie sur les 2 sites !');
+}
+
+// ---------- CREER CASE ----------
+function getCases(){ return JSON.parse(localStorage.getItem('casesAdmin')||'[]'); }
+function creerCase(){
+let titre = document.getElementById('caseTitre').value.trim();
+let desc = document.getElementById('caseDesc').value.trim();
+let points = document.getElementById('casePoints').value;
+let stock = document.getElementById('caseStock').value;
+if(!titre) return alert('Mets un titre pour la case');
+let cases = getCases();
+let nouvelle = {titre:titre, desc:desc, points:points||0, stock:stock||1, date:Date.now(), par:adminPseudo};
+cases.push(nouvelle);
+localStorage.setItem('casesAdmin', JSON.stringify(cases));
+localStorage.setItem('annonce', 'Nouvelle case : '+titre);
+localStorage.setItem('commande', 'Nouvelle case : '+titre);
+envoyerApi('creer_case', nouvelle);
+document.getElementById('caseTitre').value='';
+document.getElementById('caseDesc').value='';
+afficherCases();
+alert('Case creee ! Elle apparait chez les utilisateurs.');
+}
+function supprimerCase(i){
+let cases = getCases(); cases.splice(i,1);
+localStorage.setItem('casesAdmin', JSON.stringify(cases));
+envoyerApi('supprimer_case', {index:i});
+afficherCases();
+}
+function afficherCases(){
+let cases = getCases();
+let h='';
+if(!cases.length) h='<div class="empty">Aucune case. Cree la premiere.</div>';
+cases.forEach((c,i)=>{
+h+='<div class="item"><div><b>'+c.titre+'</b><span>'+(c.desc||'')+' - '+c.points+' pts - Stock : '+c.stock+'</span></div><button class="btn2 mini" style="color:#ff6b6b" onclick="supprimerCase('+i+')">Supprimer</button></div>';
+});
+document.getElementById('listeCases').innerHTML=h;
+}
+
+// ---------- CREER MISSION ----------
+function getMissions(){ return JSON.parse(localStorage.getItem('missionsAdmin')||'[]'); }
+function creerMission(){
+let titre = document.getElementById('missionTitre').value.trim();
+let desc = document.getElementById('missionDesc').value.trim();
+let points = document.getElementById('missionPoints').value;
+if(!titre) return alert('Mets un titre mission');
+let missions = getMissions();
+let m = {titre:titre, desc:desc, points:points||0, date:Date.now()};
+missions.push(m);
+localStorage.setItem('missionsAdmin', JSON.stringify(missions));
+envoyerApi('creer_mission', m);
+document.getElementById('missionTitre').value='';
+afficherMissions();
+alert('Mission creee !');
+}
+function supprimerMission(i){
+let m = getMissions(); m.splice(i,1);
+localStorage.setItem('missionsAdmin', JSON.stringify(m));
+afficherMissions();
+}
+function afficherMissions(){
+let missions = getMissions();
+let h='';
+if(!missions.length) h='<div class="empty">Aucune mission.</div>';
+missions.forEach((m,i)=>{
+h+='<div class="item"><div><b>'+m.titre+'</b><span>'+(m.desc||'')+' - +'+m.points+' pts</span></div><button class="btn2 mini" style="color:#ff6b6b" onclick="supprimerMission('+i+')">Supprimer</button></div>';
+});
+document.getElementById('listeMissions').innerHTML=h;
+}
+
+// ---------- COMMANDES ----------
+function envoyerCommande(){
+let c = document.getElementById('commandeInput').value.trim();
+if(!c) return alert('Ecris une commande');
+localStorage.setItem('commande', c);
+localStorage.setItem('annonce', c);
+envoyerApi('commande', {message:c});
+alert('Commande envoyee aux utilisateurs !');
+}
+function effacerCommande(){
+localStorage.setItem('commande','');
+localStorage.setItem('annonce','En attente de l admin...');
+alert('Message efface');
+}
+function afficherDemandes(){
+let d = localStorage.getItem('derniereDemande')||'Aucune demande pour le moment';
+document.getElementById('demandes').innerHTML='<div class="item"><div><b>Derniere demande</b><span>'+d+'</span></div></div>';
+}
+function toutEffacer(){
+if(!confirm('Tout effacer ?')) return;
+localStorage.removeItem('casesAdmin');
+localStorage.removeItem('missionsAdmin');
+localStorage.setItem('annonce','En attente de l admin...');
+afficherCases(); afficherMissions();
+alert('Tout efface');
+}
+setInterval(afficherDemandes, 3000);
+afficherCases();
+afficherMissions();
+afficherDemandes();
+console.log('ADMIN PARTIE 1 CHARGEE');
+console.log('API :', API_URL);
+console.log('ADMIN :', adminPseudo);
+</script>
+</body>
+</html>
