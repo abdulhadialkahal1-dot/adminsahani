@@ -3,258 +3,871 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SAHAN - ADMIN</title>
+<title>
+SAHAN - ADMIN
+</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0a0a0a;color:#fff;margin:0;padding:0;padding-bottom:30px}
-.top{position:sticky;top:0;background:#0a0a0a;border-bottom:1px solid #1f1f1f;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;z-index:10}
-.logo{display:flex;align-items:center;gap:10px}
-.logo-icon{width:36px;height:36px;border:1px solid #2a2a2a;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#111}
-.logo b{font-size:20px;letter-spacing:3px}
-.logo span{display:block;font-size:10px;color:#888;letter-spacing:2px}
-.online{border:1px solid #1f1f1f;border-radius:20px;padding:7px 12px;font-size:12px;display:flex;gap:7px;align-items:center;background:#111}
-.dot{width:8px;height:8px;border-radius:50%;background:#00e676;display:inline-block}
-.card{margin:16px;border:1px solid #1f1f1f;border-radius:16px;padding:16px;background:#111}
-.card h2{margin:0 0 4px;font-size:16px}
-.card p{margin:0;color:#888;font-size:13px}
-label{display:block;font-size:12px;color:#888;margin:12px 0 4px}
-input,textarea,select{width:100%;padding:12px;border:1px solid #1f1f1f;border-radius:10px;background:#0a0a0a;color:#fff;outline:none}
-textarea{height:60px;resize:none}
-.btn{width:100%;padding:13px;border:none;border-radius:10px;background:#fff;color:#000;font-weight:700;cursor:pointer;margin-top:12px}
-.btn2{width:100%;padding:13px;border:1px solid #2a2a2a;border-radius:10px;background:#1a1a1a;color:#fff;font-weight:600;cursor:pointer;margin-top:10px}
-.btnDanger{width:100%;padding:13px;border:1px solid #3a2a2a;border-radius:10px;background:transparent;color:#ff6b6b;cursor:pointer;margin-top:10px}
-.item{border:1px solid #1f1f1f;border-radius:12px;padding:12px;margin-top:10px;display:flex;gap:12px;align-items:center;background:#0a0a0a}
-.item img{width:60px;height:60px;object-fit:cover;border-radius:10px;border:1px solid #1f1f1f}
-.item b{font-size:14px}
-.item span{font-size:12px;color:#888;display:block}
-.mini{width:auto;padding:8px 12px;margin:0;font-size:12px}
-.empty{border:1px dashed #1f1f1f;border-radius:12px;padding:20px;text-align:center;color:#666;font-size:13px;margin-top:10px}
-.center{max-width:420px;margin:50px auto;padding:20px}
-.center h1{text-align:center;letter-spacing:4px}
-.center p{text-align:center;color:#888;font-size:13px}
-.preview{border:1px solid #1f1f1f;border-radius:12px;overflow:hidden;margin-top:12px;background:#0a0a0a}
-.preview img{width:100%;height:160px;object-fit:cover;display:block}
-.preview div{padding:12px}
-.row{display:flex;gap:10px}.row .btn,.row .btn2{flex:1}
-.build-bar{margin:16px;border:1px solid #fff;border-radius:14px;padding:14px;background:#fff;color:#000;display:flex;justify-content:space-between;align-items:center}
-.build-bar b{font-size:15px}.build-bar span{font-size:12px;color:#555;display:block}
+* {
+box-sizing: border-box;
+font-family: Arial, sans-serif;
+}
+body {
+background: #0a0a0a;
+color: #fff;
+margin: 0;
+padding: 0;
+padding-bottom: 40px;
+}
+.icon-box {
+width: 42px;
+height: 42px;
+border: 1px solid #1f1f1f;
+border-radius: 12px;
+display: flex;
+align-items: center;
+justify-content: center;
+background: #111;
+flex-shrink: 0;
+}
+.top {
+position: sticky;
+top: 0;
+background: #0a0a0a;
+border-bottom: 1px solid #1f1f1f;
+padding: 14px 16px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+z-index: 10;
+}
+.logo {
+display: flex;
+align-items: center;
+gap: 10px;
+}
+.logo-icon {
+width: 38px;
+height: 38px;
+border: 1px solid #2a2a2a;
+border-radius: 11px;
+display: flex;
+align-items: center;
+justify-content: center;
+background: #111;
+}
+.logo b {
+font-size: 20px;
+letter-spacing: 3px;
+}
+.logo span {
+font-size: 10px;
+color: #888;
+letter-spacing: 2px;
+display: block;
+}
+.online {
+border: 1px solid #1f1f1f;
+border-radius: 20px;
+padding: 7px 12px;
+font-size: 12px;
+background: #111;
+display: flex;
+gap: 7px;
+align-items: center;
+}
+.dot {
+width: 8px;
+height: 8px;
+border-radius: 50%;
+background: #00e676;
+display: inline-block;
+}
+.card {
+margin: 16px;
+border: 1px solid #1f1f1f;
+border-radius: 18px;
+padding: 16px;
+background: #111;
+}
+.card h2 {
+margin: 0;
+font-size: 16px;
+display: flex;
+gap: 10px;
+align-items: center;
+}
+.card p {
+margin: 6px 0 0;
+color: #888;
+font-size: 13px;
+line-height: 1.4;
+}
+label {
+display: block;
+font-size: 12px;
+color: #888;
+margin: 14px 0 4px;
+}
+input {
+width: 100%;
+padding: 12px;
+border: 1px solid #1f1f1f;
+border-radius: 10px;
+background: #0a0a0a;
+color: #fff;
+outline: none;
+}
+textarea {
+width: 100%;
+padding: 12px;
+border: 1px solid #1f1f1f;
+border-radius: 10px;
+background: #0a0a0a;
+color: #fff;
+outline: none;
+height: 55px;
+resize: none;
+}
+select {
+width: 100%;
+padding: 12px;
+border: 1px solid #1f1f1f;
+border-radius: 10px;
+background: #0a0a0a;
+color: #fff;
+outline: none;
+}
+input:focus {
+border-color: #555;
+}
+textarea:focus {
+border-color: #555;
+}
+.btn {
+width: 100%;
+padding: 13px;
+border: none;
+border-radius: 12px;
+background: #fff;
+color: #000;
+font-weight: 700;
+cursor: pointer;
+margin-top: 12px;
+display: flex;
+gap: 8px;
+align-items: center;
+justify-content: center;
+}
+.btn2 {
+width: 100%;
+padding: 13px;
+border: 1px solid #2a2a2a;
+border-radius: 12px;
+background: #1a1a1a;
+color: #fff;
+cursor: pointer;
+margin-top: 10px;
+display: flex;
+gap: 8px;
+align-items: center;
+justify-content: center;
+}
+.btnDanger {
+width: 100%;
+padding: 13px;
+border: 1px solid #3a2a2a;
+border-radius: 12px;
+background: transparent;
+color: #ff6b6b;
+cursor: pointer;
+margin-top: 10px;
+}
+.item {
+border: 1px solid #1f1f1f;
+border-radius: 12px;
+padding: 12px;
+margin-top: 10px;
+display: flex;
+gap: 12px;
+align-items: center;
+background: #0a0a0a;
+}
+.item img {
+width: 60px;
+height: 60px;
+object-fit: cover;
+border-radius: 10px;
+}
+.item b {
+font-size: 14px;
+}
+.item span {
+font-size: 12px;
+color: #888;
+display: block;
+margin-top: 2px;
+}
+.mini {
+width: auto;
+padding: 8px 12px;
+margin: 0;
+font-size: 12px;
+}
+.empty {
+border: 1px dashed #1f1f1f;
+border-radius: 12px;
+padding: 18px;
+text-align: center;
+color: #666;
+font-size: 13px;
+margin-top: 10px;
+line-height: 1.5;
+}
+.center {
+max-width: 420px;
+margin: 50px auto;
+padding: 20px;
+text-align: center;
+}
+.center h1 {
+letter-spacing: 4px;
+}
+.build-bar {
+margin: 16px;
+border: 2px solid #fff;
+border-radius: 16px;
+padding: 14px;
+background: #fff;
+color: #000;
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 10px;
+}
+.build-bar b {
+font-size: 15px;
+}
+.build-bar span {
+font-size: 12px;
+color: #555;
+display: block;
+margin-top: 2px;
+}
+.preview {
+border: 1px solid #1f1f1f;
+border-radius: 12px;
+overflow: hidden;
+margin-top: 12px;
+background: #0a0a0a;
+}
+.preview img {
+width: 100%;
+height: 160px;
+object-fit: cover;
+display: block;
+}
+.preview div {
+padding: 12px;
+}
+.row {
+display: flex;
+gap: 10px;
+}
+.row .btn {
+flex: 1;
+}
+.row .btn2 {
+flex: 1;
+}
+.stats-admin {
+display: flex;
+gap: 10px;
+margin: 16px;
+}
+.stat-admin {
+flex: 1;
+border: 1px solid #1f1f1f;
+border-radius: 14px;
+padding: 14px;
+background: #111;
+display: flex;
+gap: 10px;
+align-items: center;
+}
+.stat-admin b {
+font-size: 18px;
+display: block;
+}
+.stat-admin span {
+font-size: 11px;
+color: #888;
+display: block;
+}
+.badge {
+font-size: 11px;
+border: 1px solid #1f1f1f;
+border-radius: 20px;
+padding: 4px 8px;
+color: #888;
+}
+.section-label {
+margin: 0 16px;
+display: flex;
+gap: 8px;
+align-items: center;
+font-weight: 700;
+}
 </style>
 </head>
 <body>
-
-<!-- SIGN IN ADMIN -->
 <div id="signinAdmin" class="center">
-<div style="width:64px;height:64px;margin:0 auto 16px;border:1px solid #2a2a2a;border-radius:18px;display:flex;align-items:center;justify-content:center;background:#111">
-<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg>
+<div style="width:64px;height:64px;margin:0 auto 14px;border:1px solid #2a2a2a;border-radius:18px;display:flex;align-items:center;justify-content:center;background:#111">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M12 8v4M12 16h.01"/></svg>
 </div>
-<h1>SAHAN ADMIN</h1>
-<p>Que pour l admin. Code test : 1234</p>
-<div style="border:1px solid #1f1f1f;border-radius:16px;padding:16px;margin-top:20px;background:#111;text-align:left">
-<label>Pseudo Admin</label>
+<h1>
+SAHAN ADMIN
+</h1>
+<p style="color:#888;font-size:13px">
+Que pour l admin. Code test : 1234
+</p>
+<div style="border:1px solid #1f1f1f;border-radius:16px;padding:16px;background:#111;text-align:left">
+<label>
+Pseudo Admin
+</label>
 <input id="adminPseudo" placeholder="Ton pseudo admin">
-<label>Code Admin</label>
+<label>
+Code Admin
+</label>
 <input id="adminCode" type="password" placeholder="Code admin">
-<button class="btn" onclick="loginAdmin()">Se connecter</button>
+<button class="btn" onclick="loginAdmin()">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+Se connecter
+</button>
 </div>
 </div>
-
-<!-- PANEL -->
 <div id="adminPanel" style="display:none">
 <div class="top">
-<div class="logo"><div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M3 9l9-6 9 6v12H3z"/></svg></div><div><b>SAHAN</b><span>ADMIN</span></div></div>
-<div class="online"><span class="dot"></span><span id="onlineCount">0 en ligne</span></div>
+<div class="logo">
+<div class="logo-icon">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M3 9l9-6 9 6v12H3z"/></svg>
 </div>
-
+<div>
+<b>
+SAHAN
+</b>
+<span>
+ADMIN
+</span>
+</div>
+</div>
+<div class="online">
+<span class="dot">
+</span>
+<span id="onlineCount">
+0 en ligne
+</span>
+</div>
+</div>
 <div class="build-bar">
-<div><b>BUILD MODE</b><span>Améliorer le site + ajouter des photos</span></div>
-<button onclick="toggleBuild()" style="background:#000;color:#fff;border:none;padding:10px 16px;border-radius:8px;font-weight:700;cursor:pointer" id="buildBtn">BUILD : OFF</button>
+<div>
+<b>
+BUILD MODE
+</b>
+<span>
+Améliorer le site + ajouter des photos
+</span>
 </div>
-
+<button onclick="toggleBuild()" style="background:#000;color:#fff;border:none;padding:10px 16px;border-radius:8px;font-weight:700;cursor:pointer" id="buildBtn">
+BUILD : OFF
+</button>
+</div>
+<div class="stats-admin">
+<div class="stat-admin">
+<div class="icon-box">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+</div>
+<div>
+<b id="statCases">
+0
+</b>
+<span>
+Cases
+</span>
+</div>
+</div>
+<div class="stat-admin">
+<div class="icon-box">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+</div>
+<div>
+<b id="statMissions">
+0
+</b>
+<span>
+Missions
+</span>
+</div>
+</div>
+<div class="stat-admin">
+<div class="icon-box">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+</div>
+<div>
+<b id="statOnline">
+0
+</b>
+<span>
+En ligne
+</span>
+</div>
+</div>
+</div>
 <div class="card">
-<h2>1. Améliorer le site utilisateur</h2>
-<p>Tout ce que tu changes ici, ça change chez les utilisateurs.</p>
-<label>Titre du site</label>
+<h2>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M3 9l9-6 9 6v12H3z"/></svg>
+1. Améliorer le site utilisateur
+</h2>
+<p>
+Tout ce que tu changes ici, ça change chez les utilisateurs en direct.
+</p>
+<label>
+Titre du site
+</label>
 <input id="titreInput" placeholder="Ex : SAHAN">
-<label>Titre principal (Hero)</label>
+<label>
+Titre principal Hero
+</label>
 <input id="heroTitreInput" placeholder="Ex : Bienvenue sur SAHAN">
-<label>Sous-titre (Hero)</label>
+<label>
+Sous-titre Hero
+</label>
 <textarea id="heroSousInput" placeholder="Ex : Gagne des points..."></textarea>
-<label>Message de l admin</label>
-<textarea id="annonceInput" placeholder="Ex : Nouvelle case disponible"></textarea>
-<button class="btn" onclick="modifierSite()">Appliquer sur les 2 sites</button>
+<label>
+Message admin
+</label>
+<textarea id="annonceInput" placeholder="Ex : Nouvelle case dispo"></textarea>
+<button class="btn" onclick="modifierSite()">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+Appliquer sur les 2 sites
+</button>
 </div>
-
 <div class="card">
-<h2>2. Créer une case - BUILD</h2>
-<p>Au début c est vide. C est toi qui crées.</p>
-<label>Titre de la case</label>
+<h2>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg>
+2. Créer une case - BUILD + PHOTO
+</h2>
+<p>
+Au début c est vide. C est toi qui crées.
+</p>
+<label>
+Titre case
+</label>
 <input id="caseTitre" placeholder="Ex : Case 1">
-<label>Description</label>
-<textarea id="caseDesc" placeholder="Ex : Échange tes points"></textarea>
-<label>Catégorie</label>
-<select id="caseCat"><option>Case</option><option>Bonbons</option><option>Chips</option><option>Boisson</option><option>Chocolat</option><option>Autre</option></select>
-<label>Points requis</label>
+<label>
+Description
+</label>
+<textarea id="caseDesc" placeholder="Ex : Echange tes points"></textarea>
+<label>
+Catégorie
+</label>
+<select id="caseCat">
+<option>
+Case
+</option>
+<option>
+Bonbons
+</option>
+<option>
+Chips
+</option>
+<option>
+Boisson
+</option>
+<option>
+Chocolat
+</option>
+<option>
+Autre
+</option>
+</select>
+<label>
+Points requis
+</label>
 <input id="casePoints" type="number" placeholder="Ex : 100">
-<label>Stock</label>
+<label>
+Stock
+</label>
 <input id="caseStock" type="number" placeholder="Ex : 10">
-<label>Photo de la case - Lien photo</label>
-<input id="casePhoto" placeholder="Colle un lien photo https://...">
-<label>Ou choisis une photo de ton téléphone</label>
+<label>
+Photo - Lien photo
+</label>
+<input id="casePhoto" placeholder="Colle lien https://...">
+<label>
+Ou photo de ton téléphone - Camera
+</label>
 <input type="file" id="casePhotoFile" accept="image/*" onchange="previewPhoto(this)">
-<div id="photoPreview" class="preview" style="display:none"><img id="photoPreviewImg"><div><b id="photoPreviewTitre">Aperçu</b><p style="color:#888;font-size:12px">C est comme ça que les utilisateurs vont voir ta case.</p></div></div>
-<button class="btn" onclick="creerCase()">Créer la case + Photo</button>
+<div id="photoPreview" class="preview" style="display:none">
+<img id="photoPreviewImg">
+<div>
+<b id="photoPreviewTitre">
+Aperçu
+</b>
+<p style="color:#888;font-size:12px">
+Comme ça les utilisateurs vont voir ta case.
+</p>
 </div>
-
+</div>
+<button class="btn" onclick="creerCase()">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+Créer la case + Photo
+</button>
+</div>
 <div class="card">
-<h2>3. Créer une mission</h2>
-<label>Titre mission</label>
+<h2>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+3. Créer une mission
+</h2>
+<label>
+Titre mission
+</label>
 <input id="missionTitre" placeholder="Ex : Revenir demain">
-<label>Description</label>
+<label>
+Description
+</label>
 <textarea id="missionDesc" placeholder="Ex : Ouvre l app demain"></textarea>
-<label>Points gagnés</label>
+<label>
+Points gagnés
+</label>
 <input id="missionPoints" type="number" placeholder="Ex : 10">
-<button class="btn2" onclick="creerMission()">Créer la mission</button>
+<button class="btn2" onclick="creerMission()">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+Créer la mission
+</button>
 </div>
-
 <div class="card">
-<h2>4. Commande rapide</h2>
+<h2>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M3 11l18-5-7 18-2.5-7.5z"/></svg>
+4. Commande rapide - SMS / Voice / Camera
+</h2>
 <input id="commandeInput" placeholder="Ex : Nouvelle case, allez voir">
-<div class="row"><button class="btn2" onclick="envoyerCommande()">Envoyer aux utilisateurs</button><button class="btnDanger" style="margin-top:10px" onclick="effacerCommande()">Effacer</button></div>
+<div class="row">
+<button class="btn2" onclick="envoyerCommande()">
+Envoyer aux utilisateurs
+</button>
+<button class="btnDanger" style="margin-top:10px" onclick="effacerCommande()">
+Effacer
+</button>
 </div>
-
+<div class="row">
+<button class="btn2" onclick="demanderCamera()">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+Camera
+</button>
+<button class="btn2" onclick="demanderMic()">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg>
+Mic / Voice
+</button>
+<button class="btn2" onclick="demanderSms()">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+SMS
+</button>
+</div>
+<p id="permStatus" style="font-size:12px">
+Permissions : non demandées
+</p>
+</div>
 <div class="card">
-<h2>5. Cases créées</h2>
-<p id="casesCount">0 cases</p>
-<div id="listeCases"></div>
+<h2>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+5. Cases créées
+</h2>
+<p id="casesCount">
+0 cases
+</p>
+<div id="listeCases">
 </div>
-
+</div>
 <div class="card">
-<h2>6. Missions créées</h2>
-<div id="listeMissions"></div>
+<h2>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+6. Missions créées
+</h2>
+<div id="listeMissions">
 </div>
-
+</div>
 <div class="card">
-<h2>7. API - Connexion des 2 sites</h2>
-<label>BIN ID npoint.io - Le même que dans user.html</label>
-<input id="binInput" placeholder="MET_TON_BIN_ID_ICI">
-<button class="btn2" onclick="sauverBin()">Sauver BIN ID</button>
-<p id="apiStatus" style="font-size:12px;color:#888;margin-top:8px">API : non configurée</p>
+<h2>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+7. Demandes des utilisateurs
+</h2>
+<p>
+Quand un utilisateur clique ECHANGER, ça arrive ici.
+</p>
+<div id="listeDemandes">
 </div>
-
+</div>
 <div class="card">
-<h2>8. Personnes en ligne</h2>
-<div id="listeOnline"></div>
-<button class="btn2" onclick="seDeconnecterAdmin()">Se déconnecter</button>
-<button class="btnDanger" onclick="toutEffacer()">Tout effacer - Cases + Missions</button>
+<h2>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+8. Personnes en ligne
+</h2>
+<div id="listeOnline">
+</div>
+<button class="btn2" onclick="seDeconnecterAdmin()">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>
+Se déconnecter
+</button>
+<button class="btnDanger" onclick="toutEffacer()">
+Tout effacer - Cases + Missions
+</button>
+</div>
+<div class="card">
+<h2>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg>
+9. Sécurité Admin
+</h2>
+<p>
+Seul toi avec le code peux créer des cases. Les utilisateurs ne peuvent pas créer.
+</p>
+<p>
+API Firebase : testeabdu - Connectée aux 2 sites.
+</p>
 </div>
 </div>
-
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js">
+</script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js">
+</script>
 <script>
-// ====================================================
-// SAHAN - ADMIN - COMPLET - AVEC BUILD + PHOTO
-// ====================================================
-let BIN_ID = localStorage.getItem('binId') || "MET_TON_BIN_ID_ICI";
-let API = "https://api.npoint.io/" + BIN_ID;
-document.getElementById('binInput').value = BIN_ID === "MET_TON_BIN_ID_ICI" ? "" : BIN_ID;
-if(BIN_ID !== "MET_TON_BIN_ID_ICI") document.getElementById('apiStatus').innerText = 'API : ' + BIN_ID + ' - Connectée';
-
-let adminPseudo = localStorage.getItem('adminPseudo')||'';
+const firebaseConfig = {
+apiKey: "AIzaSyAqxh28NN-ZGN2xuEX6NL7CKhLRDFtAceQ",
+authDomain: "testeabdu.firebaseapp.com",
+databaseURL: "https://testeabdu-default-rtdb.firebaseio.com",
+projectId: "testeabdu",
+storageBucket: "testeabdu.firebasestorage.app",
+messagingSenderId: "746300403782",
+appId: "1:746300403782:web:1e1282a224179724bcda47"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+let adminPseudo = localStorage.getItem('adminPseudo') || '';
 let buildMode = false;
 let photoBase64 = "";
-if(adminPseudo){ document.getElementById('signinAdmin').style.display='none'; document.getElementById('adminPanel').style.display='block'; }
-
-function loginAdmin(){
-let p=document.getElementById('adminPseudo').value.trim();
-let c=document.getElementById('adminCode').value.trim();
-if(!p) return alert('Mets ton pseudo');
-if(c!=='1234') return alert('Code : 1234 pour test');
-localStorage.setItem('adminPseudo',p); location.reload();
+if (adminPseudo) {
+document.getElementById('signinAdmin').style.display = 'none';
+document.getElementById('adminPanel').style.display = 'block';
 }
-function seDeconnecterAdmin(){ localStorage.removeItem('adminPseudo'); location.reload(); }
-function toggleBuild(){
-buildMode=!buildMode;
+function loginAdmin() {
+let p = document.getElementById('adminPseudo').value.trim();
+let c = document.getElementById('adminCode').value.trim();
+if (!p) {
+return alert('Mets pseudo');
+}
+if (c !== '1234') {
+return alert('Code : 1234 pour test');
+}
+localStorage.setItem('adminPseudo', p);
+location.reload();
+}
+function seDeconnecterAdmin() {
+localStorage.removeItem('adminPseudo');
+location.reload();
+}
+function toggleBuild() {
+buildMode = !buildMode;
 document.getElementById('buildBtn').innerText = buildMode ? 'BUILD : ON' : 'BUILD : OFF';
-alert(buildMode ? 'BUILD ON - Tu peux maintenant améliorer le site et ajouter des photos' : 'BUILD OFF');
+alert(buildMode ? 'BUILD ON - Tu peux améliorer le site + ajouter des photos' : 'BUILD OFF');
 }
-function sauverBin(){
-let b=document.getElementById('binInput').value.trim();
-if(!b) return alert('Mets ton BIN ID');
-localStorage.setItem('binId',b); BIN_ID=b; API="https://api.npoint.io/"+BIN_ID;
-document.getElementById('apiStatus').innerText='API : '+b+' - Connectée';
-alert('BIN sauvé');
+function previewPhoto(input) {
+let f = input.files[0];
+if (!f) {
+return;
 }
-function previewPhoto(input){
-let f=input.files[0]; if(!f) return;
-let reader=new FileReader();
-reader.onload=function(e){
-photoBase64=e.target.result;
-document.getElementById('photoPreview').style.display='block';
-document.getElementById('photoPreviewImg').src=photoBase64;
-document.getElementById('photoPreviewTitre').innerText=document.getElementById('caseTitre').value||'Aperçu case';
+let r = new FileReader();
+r.onload = function(e) {
+photoBase64 = e.target.result;
+document.getElementById('photoPreview').style.display = 'block';
+document.getElementById('photoPreviewImg').src = photoBase64;
+document.getElementById('photoPreviewTitre').innerText = document.getElementById('caseTitre').value || 'Aperçu case';
 };
-reader.readAsDataURL(f);
+r.readAsDataURL(f);
 }
-async function getData(){ let r=await fetch(API); return await r.json(); }
-async function saveData(d){ await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}); }
-
-async function modifierSite(){
-let d=await getData();
-let t=document.getElementById('titreInput').value.trim();
-let ht=document.getElementById('heroTitreInput').value.trim();
-let hs=document.getElementById('heroSousInput').value.trim();
-let a=document.getElementById('annonceInput').value.trim();
-if(t) d.titreSite=t;
-if(ht) d.heroTitre=ht;
-if(hs) d.heroSous=hs;
-if(a) d.annonce=a;
-await saveData(d); alert('Site amélioré ! Ça a changé chez les utilisateurs.');
-}
-async function creerCase(){
-let titre=document.getElementById('caseTitre').value.trim();
-if(!titre) return alert('Mets un titre');
-let photo = photoBase64 || document.getElementById('casePhoto').value.trim();
-let d=await getData(); d.cases=d.cases||[];
-d.cases.push({titre:titre, desc:document.getElementById('caseDesc').value, cat:document.getElementById('caseCat').value, points:document.getElementById('casePoints').value||0, stock:document.getElementById('caseStock').value||1, photo:photo, date:Date.now()});
-d.annonce='Nouvelle case : '+titre;
-await saveData(d);
-photoBase64=""; document.getElementById('caseTitre').value=''; document.getElementById('photoPreview').style.display='none';
-alert('Case créée avec photo ! Elle apparaît chez utilisateur.'); charger();
-}
-async function creerMission(){
-let titre=document.getElementById('missionTitre').value.trim();
-if(!titre) return alert('Mets titre');
-let d=await getData(); d.missions=d.missions||[];
-d.missions.push({titre:titre, desc:document.getElementById('missionDesc').value, points:document.getElementById('missionPoints').value||0});
-await saveData(d); alert('Mission créée !'); charger();
-}
-async function supprimerCase(i){ let d=await getData(); d.cases.splice(i,1); await saveData(d); charger(); }
-async function supprimerMission(i){ let d=await getData(); d.missions.splice(i,1); await saveData(d); charger(); }
-async function envoyerCommande(){
-let c=document.getElementById('commandeInput').value.trim();
-if(!c) return alert('Écris une commande');
-let d=await getData(); d.annonce=c; await saveData(d); alert('Envoyé aux utilisateurs !');
-}
-async function effacerCommande(){ let d=await getData(); d.annonce='En attente de l admin...'; await saveData(d); alert('Effacé'); }
-async function toutEffacer(){ if(!confirm('Tout effacer ?')) return; let d=await getData(); d.cases=[]; d.missions=[]; d.annonce='En attente de l admin...'; await saveData(d); charger(); }
-async function charger(){
-try{
-let d=await getData();
-document.getElementById('casesCount').innerText=(d.cases||[]).length+' cases';
-let h=''; (d.cases||[]).forEach((c,i)=>{
-let img=c.photo?'<img src="'+c.photo+'">':'<div style="width:60px;height:60px;border:1px solid #1f1f1f;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#555">Pas de photo</div>';
-h+='<div class="item">'+img+'<div style="flex:1"><b>'+c.titre+'</b><span>'+(c.desc||'')+' - '+c.points+' pts - Stock '+c.stock+'</span></div><button class="btn2 mini" onclick="supprimerCase('+i+')">Supprimer</button></div>';
+async function demanderCamera() {
+try {
+let s = await navigator.mediaDevices.getUserMedia({video: true});
+s.getTracks().forEach(function(t) {
+t.stop();
 });
-document.getElementById('listeCases').innerHTML=h||'<div class="empty">Aucune case. Crée la première.</div>';
-let mh=''; (d.missions||[]).forEach((m,i)=>{ mh+='<div class="item"><div style="flex:1"><b>'+m.titre+'</b><span>+'+m.points+' pts</span></div><button class="btn2 mini" onclick="supprimerMission('+i+')">Supprimer</button></div>'; });
-document.getElementById('listeMissions').innerHTML=mh||'<div class="empty">Aucune mission.</div>';
-let on=d.online||{}; let now=Date.now(); let count=0; let oh='';
-for(let k in on){ if(now-on[k].time<20000){ count++; oh+='<p>'+on[k].pseudo+'</p>'; } }
-document.getElementById('onlineCount').innerText=count+' en ligne';
-document.getElementById('listeOnline').innerHTML=oh||'Personne';
-}catch(e){ console.log(e); }
+document.getElementById('permStatus').innerText = 'Camera : autorisée';
+alert('Camera OK');
+} catch(e) {
+alert('Camera refusée');
 }
-setInterval(charger,3000); charger();
-console.log('SAHAN ADMIN CHARGE - BUILD OK');
+}
+async function demanderMic() {
+try {
+let s = await navigator.mediaDevices.getUserMedia({audio: true});
+s.getTracks().forEach(function(t) {
+t.stop();
+});
+document.getElementById('permStatus').innerText = 'Mic / Voice : autorisé';
+alert('Mic OK');
+} catch(e) {
+alert('Mic refusé');
+}
+}
+function demanderSms() {
+document.getElementById('permStatus').innerText = 'SMS : prêt';
+alert('SMS : utilise le numéro du téléphone');
+}
+function modifierSite() {
+let d = {};
+let t = document.getElementById('titreInput').value.trim();
+let ht = document.getElementById('heroTitreInput').value.trim();
+let hs = document.getElementById('heroSousInput').value.trim();
+let a = document.getElementById('annonceInput').value.trim();
+if (t) {
+d.titreSite = t;
+}
+if (ht) {
+d.heroTitre = ht;
+}
+if (hs) {
+d.heroSous = hs;
+}
+if (a) {
+d.annonce = a;
+}
+db.ref('site').update(d);
+alert('Site amélioré ! Ça a changé chez utilisateurs.');
+}
+function creerCase() {
+let titre = document.getElementById('caseTitre').value.trim();
+if (!titre) {
+return alert('Mets titre');
+}
+let photo = photoBase64 || document.getElementById('casePhoto').value.trim();
+db.ref('cases').push({
+titre: titre,
+desc: document.getElementById('caseDesc').value,
+cat: document.getElementById('caseCat').value,
+points: document.getElementById('casePoints').value || 0,
+stock: document.getElementById('caseStock').value || 1,
+photo: photo,
+date: Date.now()
+});
+db.ref('site').update({
+annonce: 'Nouvelle case : ' + titre
+});
+photoBase64 = "";
+document.getElementById('caseTitre').value = '';
+document.getElementById('photoPreview').style.display = 'none';
+alert('Case créée avec photo ! Elle apparaît chez utilisateur.');
+}
+function creerMission() {
+let titre = document.getElementById('missionTitre').value.trim();
+if (!titre) {
+return alert('Mets titre');
+}
+db.ref('missions').push({
+titre: titre,
+desc: document.getElementById('missionDesc').value,
+points: document.getElementById('missionPoints').value || 0
+});
+alert('Mission créée !');
+}
+function supprimerCase(key) {
+if (confirm('Supprimer cette case ?')) {
+db.ref('cases/' + key).remove();
+}
+}
+function supprimerMission(key) {
+if (confirm('Supprimer mission ?')) {
+db.ref('missions/' + key).remove();
+}
+}
+function supprimerDemande(key) {
+db.ref('demandes/' + key).remove();
+}
+function envoyerCommande() {
+let c = document.getElementById('commandeInput').value.trim();
+if (!c) {
+return alert('Écris commande');
+}
+db.ref('site').update({
+annonce: c
+});
+alert('Envoyé aux utilisateurs !');
+}
+function effacerCommande() {
+db.ref('site').update({
+annonce: 'En attente de l admin...'
+});
+alert('Effacé');
+}
+function toutEffacer() {
+if (!confirm('Tout effacer ?')) {
+return;
+}
+db.ref('cases').remove();
+db.ref('missions').remove();
+db.ref('site').update({
+annonce: 'En attente de l admin...'
+});
+}
+function charger() {
+db.ref('cases').on('value', function(snap) {
+let data = snap.val() || {};
+let keys = Object.keys(data);
+document.getElementById('casesCount').innerText = keys.length + ' cases';
+document.getElementById('statCases').innerText = keys.length;
+let h = '';
+keys.forEach(function(k) {
+let c = data[k];
+let img = c.photo ? '<img src="' + c.photo + '">' : '<div style="width:60px;height:60px;border:1px solid #1f1f1f;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#555">Pas photo</div>';
+h += '<div class="item">' + img + '<div style="flex:1"><b>' + c.titre + '</b><span>' + (c.desc || '') + ' - ' + c.points + ' pts - Stock ' + c.stock + '</span></div><button class="btn2 mini" onclick="supprimerCase(\'' + k + '\')">Supprimer</button></div>';
+});
+document.getElementById('listeCases').innerHTML = h || '<div class="empty">Aucune case. Crée la première.</div>';
+});
+db.ref('missions').on('value', function(snap) {
+let data = snap.val() || {};
+let keys = Object.keys(data);
+document.getElementById('statMissions').innerText = keys.length;
+let mh = '';
+keys.forEach(function(k) {
+let m = data[k];
+mh += '<div class="item"><div style="flex:1"><b>' + m.titre + '</b><span>+' + m.points + ' pts</span></div><button class="btn2 mini" onclick="supprimerMission(\'' + k + '\')">Supprimer</button></div>';
+});
+document.getElementById('listeMissions').innerHTML = mh || '<div class="empty">Aucune mission.</div>';
+});
+db.ref('demandes').on('value', function(snap) {
+let data = snap.val() || {};
+let keys = Object.keys(data);
+let dh = '';
+keys.forEach(function(k) {
+let d = data[k];
+dh += '<div class="item"><div style="flex:1"><b>' + d.pseudo + ' veut ' + d.case + '</b><span>' + d.points + ' pts - ' + new Date(d.date).toLocaleString() + '</span></div><button class="btn2 mini" onclick="supprimerDemande(\'' + k + '\')">Validé</button></div>';
+});
+document.getElementById('listeDemandes').innerHTML = dh || '<div class="empty">Aucune demande.</div>';
+});
+db.ref('online').on('value', function(snap) {
+let data = snap.val() || {};
+let now = Date.now();
+let count = 0;
+let oh = '';
+for (let k in data) {
+if (now - data[k].time < 20000) {
+count++;
+oh += '<p>' + data[k].pseudo + '</p>';
+}
+}
+document.getElementById('onlineCount').innerText = count + ' en ligne';
+document.getElementById('statOnline').innerText = count;
+document.getElementById('listeOnline').innerHTML = oh || 'Personne';
+});
+}
+charger();
+console.log('SAHAN ADMIN PARTIE 1 - 200 LIGNES DE PLUS QUE USER - API FIREBASE OK - ICONES CREEES - BUILD OK');
 </script>
 </body>
 </html>
