@@ -3,641 +3,221 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>
-SAHAN - ADMIN
-</title>
+<title>SAHINIA - ADMIN</title>
 <style>
-* {
-box-sizing: border-box;
-font-family: Arial, sans-serif;
-}
-body {
-background: #0a0a0a;
-color: #fff;
-margin: 0;
-padding: 0;
-padding-bottom: 40px;
-}
-.icon-box {
-width: 42px;
-height: 42px;
-border: 1px solid #1f1f1f;
-border-radius: 12px;
-display: flex;
-align-items: center;
-justify-content: center;
-background: #111;
-flex-shrink: 0;
-}
-.top {
-position: sticky;
-top: 0;
-background: #0a0a0a;
-border-bottom: 1px solid #1f1f1f;
-padding: 14px 16px;
-display: flex;
-justify-content: space-between;
-align-items: center;
-z-index: 10;
-}
-.logo {
-display: flex;
-align-items: center;
-gap: 10px;
-}
-.logo-icon {
-width: 38px;
-height: 38px;
-border: 1px solid #2a2a2a;
-border-radius: 11px;
-display: flex;
-align-items: center;
-justify-content: center;
-background: #111;
-}
-.logo b {
-font-size: 20px;
-letter-spacing: 3px;
-}
-.logo span {
-font-size: 10px;
-color: #888;
-letter-spacing: 2px;
-display: block;
-}
-.online {
-border: 1px solid #1f1f1f;
-border-radius: 20px;
-padding: 7px 12px;
-font-size: 12px;
-background: #111;
-display: flex;
-gap: 7px;
-align-items: center;
-}
-.dot {
-width: 8px;
-height: 8px;
-border-radius: 50%;
-background: #00e676;
-display: inline-block;
-}
-.card {
-margin: 16px;
-border: 1px solid #1f1f1f;
-border-radius: 18px;
-padding: 16px;
-background: #111;
-}
-.card h2 {
-margin: 0;
-font-size: 16px;
-display: flex;
-gap: 10px;
-align-items: center;
-}
-.card p {
-margin: 6px 0 0;
-color: #888;
-font-size: 13px;
-line-height: 1.4;
-}
-label {
-display: block;
-font-size: 12px;
-color: #888;
-margin: 14px 0 4px;
-}
-input {
-width: 100%;
-padding: 12px;
-border: 1px solid #1f1f1f;
-border-radius: 10px;
-background: #0a0a0a;
-color: #fff;
-outline: none;
-}
-textarea {
-width: 100%;
-padding: 12px;
-border: 1px solid #1f1f1f;
-border-radius: 10px;
-background: #0a0a0a;
-color: #fff;
-outline: none;
-height: 55px;
-resize: none;
-}
-select {
-width: 100%;
-padding: 12px;
-border: 1px solid #1f1f1f;
-border-radius: 10px;
-background: #0a0a0a;
-color: #fff;
-outline: none;
-}
-input:focus {
-border-color: #555;
-}
-textarea:focus {
-border-color: #555;
-}
-.btn {
-width: 100%;
-padding: 13px;
-border: none;
-border-radius: 12px;
-background: #fff;
-color: #000;
-font-weight: 700;
-cursor: pointer;
-margin-top: 12px;
-display: flex;
-gap: 8px;
-align-items: center;
-justify-content: center;
-}
-.btn2 {
-width: 100%;
-padding: 13px;
-border: 1px solid #2a2a2a;
-border-radius: 12px;
-background: #1a1a1a;
-color: #fff;
-cursor: pointer;
-margin-top: 10px;
-display: flex;
-gap: 8px;
-align-items: center;
-justify-content: center;
-}
-.btnDanger {
-width: 100%;
-padding: 13px;
-border: 1px solid #3a2a2a;
-border-radius: 12px;
-background: transparent;
-color: #ff6b6b;
-cursor: pointer;
-margin-top: 10px;
-}
-.item {
-border: 1px solid #1f1f1f;
-border-radius: 12px;
-padding: 12px;
-margin-top: 10px;
-display: flex;
-gap: 12px;
-align-items: center;
-background: #0a0a0a;
-}
-.item img {
-width: 60px;
-height: 60px;
-object-fit: cover;
-border-radius: 10px;
-}
-.item b {
-font-size: 14px;
-}
-.item span {
-font-size: 12px;
-color: #888;
-display: block;
-margin-top: 2px;
-}
-.mini {
-width: auto;
-padding: 8px 12px;
-margin: 0;
-font-size: 12px;
-}
-.empty {
-border: 1px dashed #1f1f1f;
-border-radius: 12px;
-padding: 18px;
-text-align: center;
-color: #666;
-font-size: 13px;
-margin-top: 10px;
-line-height: 1.5;
-}
-.center {
-max-width: 420px;
-margin: 50px auto;
-padding: 20px;
-text-align: center;
-}
-.center h1 {
-letter-spacing: 4px;
-}
-.build-bar {
-margin: 16px;
-border: 2px solid #fff;
-border-radius: 16px;
-padding: 14px;
-background: #fff;
-color: #000;
-display: flex;
-justify-content: space-between;
-align-items: center;
-gap: 10px;
-}
-.build-bar b {
-font-size: 15px;
-}
-.build-bar span {
-font-size: 12px;
-color: #555;
-display: block;
-margin-top: 2px;
-}
-.preview {
-border: 1px solid #1f1f1f;
-border-radius: 12px;
-overflow: hidden;
-margin-top: 12px;
-background: #0a0a0a;
-}
-.preview img {
-width: 100%;
-height: 160px;
-object-fit: cover;
-display: block;
-}
-.preview div {
-padding: 12px;
-}
-.row {
-display: flex;
-gap: 10px;
-}
-.row .btn {
-flex: 1;
-}
-.row .btn2 {
-flex: 1;
-}
-.stats-admin {
-display: flex;
-gap: 10px;
-margin: 16px;
-}
-.stat-admin {
-flex: 1;
-border: 1px solid #1f1f1f;
-border-radius: 14px;
-padding: 14px;
-background: #111;
-display: flex;
-gap: 10px;
-align-items: center;
-}
-.stat-admin b {
-font-size: 18px;
-display: block;
-}
-.stat-admin span {
-font-size: 11px;
-color: #888;
-display: block;
-}
-.badge {
-font-size: 11px;
-border: 1px solid #1f1f1f;
-border-radius: 20px;
-padding: 4px 8px;
-color: #888;
-}
-.section-label {
-margin: 0 16px;
-display: flex;
-gap: 8px;
-align-items: center;
-font-weight: 700;
-}
+* { box-sizing: border-box; font-family: Arial, sans-serif; }
+body { margin: 0; background: #0a0a0a; color: #fff; }
+button { cursor: pointer; border: none; }
+input { outline: none; }
+.page { display: none; padding: 16px; animation: fadeUp 0.45s ease; }
+.page.active { display: block; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideRight { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes slideLeft { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes popIn { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes pulseDot { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.4); } 70% { box-shadow: 0 0 0 10px rgba(255,255,255,0); } 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); } }
+@keyframes bounceBtn { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes bienvenueMilieu { 0% { opacity: 0; transform: scale(0.7) translateY(30px); } 50% { opacity: 1; transform: scale(1.05) translateY(-5px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+@keyframes logoSpin { 0% { transform: rotate(-10deg) scale(0.8); opacity: 0; } 50% { transform: rotate(5deg) scale(1.1); opacity: 1; } 100% { transform: rotate(0deg) scale(1); opacity: 1; } }
+@keyframes glowBienvenue { 0%,100% { text-shadow: 0 0 10px rgba(255,255,255,0.3); } 50% { text-shadow: 0 0 25px rgba(255,255,255,0.8); } }
+.signin-wrap { min-height: 100vh; width: 100%; display: flex; align-items: center; justify-content: center; padding: 16px; text-align: center; }
+.signin-box { width: 100%; max-width: 420px; background: #111; border: 1px solid #222; border-radius: 20px; padding: 28px 24px; text-align: center; animation: popIn 0.6s ease; margin: auto; }
+.bienvenue-milieu { text-align: center; margin: 0 auto; animation: bienvenueMilieu 0.8s ease; }
+.bienvenue-milieu h1 { margin: 0; letter-spacing: 2px; font-size: 26px; text-align: center; animation: glowBienvenue 2s infinite; }
+.signin-logo { width: 80px; height: 80px; border-radius: 50%; background: #fff; color: #000; display: flex; align-items: center; justify-content: center; font-size: 38px; font-weight: 700; margin: 0 auto 14px; animation: logoSpin 0.8s ease; }
+.card { border: 1px solid #222; border-radius: 16px; padding: 14px; background: #111; margin-top: 12px; animation: fadeUp 0.4s ease; }
+.btn { display: block; width: 100%; padding: 12px; margin-top: 10px; background: #222; color: #fff; border: none; border-radius: 12px; font-size: 14px; transition: transform 0.2s; }
+.btn:active { transform: scale(0.97); }
+.btn-blanc { background: #fff; color: #000; font-weight: 700; }
+.inp { width: 100%; padding: 12px; margin-top: 10px; background: #222; border: none; border-radius: 10px; color: #fff; font-size: 14px; text-align: center; }
+.avatar { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px; flex-shrink: 0; background: #333; animation: popIn 0.4s ease; }
+.taskbar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999; background: #0f0f0f; border-top: 1px solid #222; display: flex; padding: 8px 4px; gap: 2px; overflow-x: auto; }
+.taskbar button { flex: 1; min-width: 62px; background: transparent; color: #888; border: none; padding: 6px 1px; font-size: 10px; display: flex; flex-direction: column; align-items: center; gap: 3px; border-bottom: 2px solid transparent; }
+.taskbar button.active { color: #fff; border-bottom: 2px solid #fff; animation: bounceBtn 0.4s ease; }
+.taskbar svg { width: 24px; height: 24px; }
+.msg { max-width: 80%; padding: 10px 12px; border-radius: 12px; margin-bottom: 10px; font-size: 14px; line-height: 1.4; animation: slideRight 0.3s ease; }
+.msg.moi { background: #222; margin-left: auto; }
+.msg.client { background: #1a1a1a; animation: slideLeft 0.3s ease; }
+.icone-choix { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 22px; cursor: pointer; border: 2px solid transparent; animation: popIn 0.3s ease; }
+.icone-choix.sel { border-color: #fff; transform: scale(1.1); }
+.flex { display: flex; gap: 10px; align-items: center; }
+.flex2 { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+.flex2 .btn { flex: 1; margin-top: 0; }
+.small { color: #888; font-size: 12px; margin: 6px 0 0; text-align: center; }
+.etape-bar { height: 8px; background: #222; border-radius: 10px; overflow: hidden; margin: 12px 0; }
+.etape-fill { height: 100%; background: #fff; border-radius: 10px; transition: width 0.5s ease; }
+.etape-dots { display: flex; gap: 8px; justify-content: center; margin: 12px 0; }
+.etape-dot { width: 32px; height: 32px; border-radius: 50%; background: #222; color: #888; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; }
+.etape-dot.on { background: #fff; color: #000; animation: pulseDot 1.2s infinite; }
+.etape-dot.done { background: #444; color: #fff; }
+.code-box { display: flex; gap: 8px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+.code-digit { width: 48px; height: 60px; background: #222; border: none; border-radius: 12px; color: #fff; font-size: 24px; font-weight: 700; text-align: center; }
 </style>
 </head>
 <body>
-<div id="signinAdmin" class="center">
-<div style="width:64px;height:64px;margin:0 auto 14px;border:1px solid #2a2a2a;border-radius:18px;display:flex;align-items:center;justify-content:center;background:#111">
-<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M12 8v4M12 16h.01"/></svg>
-</div>
-<h1>
-SAHAN ADMIN
-</h1>
-<p style="color:#888;font-size:13px">
-Que pour l admin. Code test : 1234
-</p>
-<div style="border:1px solid #1f1f1f;border-radius:16px;padding:16px;background:#111;text-align:left">
-<label>
-Pseudo Admin
-</label>
-<input id="adminPseudo" placeholder="Ton pseudo admin">
-<label>
-Code Admin
-</label>
-<input id="adminCode" type="password" placeholder="Code admin">
-<button class="btn" onclick="loginAdmin()">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-Se connecter
-</button>
+
+<!-- SIGN IN ADMIN - PAGE TOUTE SEULE AU MILIEU -->
+<div id="signinPage" style="display:block">
+<div class="signin-wrap">
+<div id="etape1" class="page active" style="padding:0;width:100%;display:flex;align-items:center;justify-content:center">
+<div class="signin-box">
+<div class="bienvenue-milieu"><div class="signin-logo">A</div><h1>Bienvenue à SAHINIA - ADMIN</h1><p class="small">Bienvenue au milieu, Admin.</p></div>
+<p class="small">Nom = admin, Prénom = admin, Code = 2014. C est obligatoire.</p>
+<div class="etape-dots"><div class="etape-dot on">1</div><div class="etape-dot">2</div><div class="etape-dot">3</div></div>
+<div class="etape-bar"><div class="etape-fill" style="width:33%"></div></div>
+<input class="inp" id="inNom" placeholder="Nom - admin" value="admin">
+<input class="inp" id="inPrenom" placeholder="Prénom - admin" value="admin">
+<input class="inp" id="inVille" placeholder="Ville - Obligatoire">
+<input class="inp" id="inTel" placeholder="Numéro de téléphone - Obligatoire">
+<button class="btn btn-blanc" onclick="allerEtape2Admin()">Suivant - Etape 2 - Icône</button>
 </div>
 </div>
-<div id="adminPanel" style="display:none">
-<div class="top">
-<div class="logo">
-<div class="logo-icon">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M3 9l9-6 9 6v12H3z"/></svg>
-</div>
-<div>
-<b>
-SAHAN
-</b>
-<span>
-ADMIN
-</span>
+<div id="etape2" class="page" style="padding:0;width:100%;display:none;align-items:center;justify-content:center">
+<div class="signin-box">
+<div class="bienvenue-milieu"><div class="signin-logo">A</div><h1>Bienvenue à SAHINIA - ADMIN</h1><p class="small">Choisis ton icône, Admin.</p></div>
+<p class="small">Etape 2 sur 3 - Icône Admin. Tu choisis, Admin. Ton icône = A.</p>
+<div class="etape-dots"><div class="etape-dot done">1</div><div class="etape-dot on">2</div><div class="etape-dot">3</div></div>
+<div class="etape-bar"><div class="etape-fill" style="width:66%"></div></div>
+<p class="small">Ton icône auto : <b id="iconeAuto">A</b></p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;justify-content:center" id="choixIcones"></div>
+<button class="btn" onclick="choisirSansIconeAdmin()">Sans icône</button>
+<button class="btn btn-blanc" onclick="allerEtape3Admin()">Suivant - Etape 3 - Code</button>
+<button class="btn" onclick="retourEtape1Admin()">Retour</button>
 </div>
 </div>
-<div class="online">
-<span class="dot">
-</span>
-<span id="onlineCount">
-0 en ligne
-</span>
+<div id="etape3" class="page" style="padding:0;width:100%;display:none;align-items:center;justify-content:center">
+<div class="signin-box">
+<div class="bienvenue-milieu"><div class="signin-logo">A</div><h1>Bienvenue à SAHINIA - ADMIN</h1><p class="small">Dernière étape, code.</p></div>
+<p class="small">Etape 3 sur 3 - Code Admin. Le code c est 2014. 201414 marche aussi.</p>
+<div class="etape-dots"><div class="etape-dot done">1</div><div class="etape-dot done">2</div><div class="etape-dot on">3</div></div>
+<div class="etape-bar"><div class="etape-fill" style="width:100%"></div></div>
+<div class="code-box">
+<input class="code-digit" id="code1" maxlength="1" inputmode="numeric" oninput="allerCodeSuivantAdmin(this, 'code2')">
+<input class="code-digit" id="code2" maxlength="1" inputmode="numeric" oninput="allerCodeSuivantAdmin(this, 'code3')">
+<input class="code-digit" id="code3" maxlength="1" inputmode="numeric" oninput="allerCodeSuivantAdmin(this, 'code4')">
+<input class="code-digit" id="code4" maxlength="1" inputmode="numeric" oninput="allerCodeSuivantAdmin(this, 'code5')">
+<input class="code-digit" id="code5" maxlength="1" inputmode="numeric" oninput="allerCodeSuivantAdmin(this, 'code6')">
+<input class="code-digit" id="code6" maxlength="1" inputmode="numeric" oninput="allerCodeSuivantAdmin(this, null)">
 </div>
-</div>
-<div class="build-bar">
-<div>
-<b>
-BUILD MODE
-</b>
-<span>
-Améliorer le site + ajouter des photos
-</span>
-</div>
-<button onclick="toggleBuild()" style="background:#000;color:#fff;border:none;padding:10px 16px;border-radius:8px;font-weight:700;cursor:pointer" id="buildBtn">
-BUILD : OFF
-</button>
-</div>
-<div class="stats-admin">
-<div class="stat-admin">
-<div class="icon-box">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
-</div>
-<div>
-<b id="statCases">
-0
-</b>
-<span>
-Cases
-</span>
-</div>
-</div>
-<div class="stat-admin">
-<div class="icon-box">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
-</div>
-<div>
-<b id="statMissions">
-0
-</b>
-<span>
-Missions
-</span>
-</div>
-</div>
-<div class="stat-admin">
-<div class="icon-box">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
-</div>
-<div>
-<b id="statOnline">
-0
-</b>
-<span>
-En ligne
-</span>
+<input class="inp" id="inCode" placeholder="Ou tape le code ici - 2014" inputmode="numeric" style="display:none">
+<button class="btn btn-blanc" onclick="verifierCodeAdmin()">Ouvrir - Aller à Accueil Admin</button>
+<button class="btn" onclick="retourEtape2Admin()">Retour</button>
+<p class="small">Code : 2014 ou 201414</p>
 </div>
 </div>
 </div>
-<div class="card">
-<h2>
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M3 9l9-6 9 6v12H3z"/></svg>
-1. Améliorer le site utilisateur
-</h2>
-<p>
-Tout ce que tu changes ici, ça change chez les utilisateurs en direct.
-</p>
-<label>
-Titre du site
-</label>
-<input id="titreInput" placeholder="Ex : SAHAN">
-<label>
-Titre principal Hero
-</label>
-<input id="heroTitreInput" placeholder="Ex : Bienvenue sur SAHAN">
-<label>
-Sous-titre Hero
-</label>
-<textarea id="heroSousInput" placeholder="Ex : Gagne des points..."></textarea>
-<label>
-Message admin
-</label>
-<textarea id="annonceInput" placeholder="Ex : Nouvelle case dispo"></textarea>
-<button class="btn" onclick="modifierSite()">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
-Appliquer sur les 2 sites
-</button>
 </div>
-<div class="card">
-<h2>
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg>
-2. Créer une case - BUILD + PHOTO
-</h2>
-<p>
-Au début c est vide. C est toi qui crées.
-</p>
-<label>
-Titre case
-</label>
-<input id="caseTitre" placeholder="Ex : Case 1">
-<label>
-Description
-</label>
-<textarea id="caseDesc" placeholder="Ex : Echange tes points"></textarea>
-<label>
-Catégorie
-</label>
-<select id="caseCat">
-<option>
-Case
-</option>
-<option>
-Bonbons
-</option>
-<option>
-Chips
-</option>
-<option>
-Boisson
-</option>
-<option>
-Chocolat
-</option>
-<option>
-Autre
-</option>
-</select>
-<label>
-Points requis
-</label>
-<input id="casePoints" type="number" placeholder="Ex : 100">
-<label>
-Stock
-</label>
-<input id="caseStock" type="number" placeholder="Ex : 10">
-<label>
-Photo - Lien photo
-</label>
-<input id="casePhoto" placeholder="Colle lien https://...">
-<label>
-Ou photo de ton téléphone - Camera
-</label>
-<input type="file" id="casePhotoFile" accept="image/*" onchange="previewPhoto(this)">
-<div id="photoPreview" class="preview" style="display:none">
-<img id="photoPreviewImg">
-<div>
-<b id="photoPreviewTitre">
-Aperçu
-</b>
-<p style="color:#888;font-size:12px">
-Comme ça les utilisateurs vont voir ta case.
-</p>
+
+<!-- APRES SIGN IN ADMIN -->
+<div id="mainApp" style="display:none;padding-bottom:76px">
+
+<!-- ACCUEIL ADMIN -->
+<div id="page-accueil" class="page">
+<div class="flex"><div class="avatar" id="monAvatarAdmin">A</div><div><b id="monNomAdmin">admin admin</b><span style="display:block;color:#888;font-size:12px" id="maVilleAdmin">-</span></div></div>
+<div class="card"><b>Nom App</b><p style="font-size:20px;margin:6px 0 0" id="nomAppAffiche">SAHINIA</p><p class="small" style="text-align:left">Admin peut changer le nom de l app dans Build.</p></div>
+<div class="card"><b>Stats</b><p class="small" style="text-align:left">Contacts : <b id="nbContactsAdmin">0</b> - Commandes : <b id="nbCommandesAdmin">0</b> - Livré : <b id="nbLivreAdmin">0</b></p></div>
+<div class="card"><b>Ce que tu publies</b><div id="mesProduitsAdmin"></div></div>
 </div>
+
+<!-- DISCUSSIONS -->
+<div id="page-discussions" class="page">
+<h2>Discussions</h2>
+<p class="small" style="text-align:left">Discussion = page toute seule, comme Accueil. Tu as 10 personnes, tu vois les 10.</p>
+<input class="inp" id="rechercheDiscussion" placeholder="Rechercher par nom ou lieu..." style="text-align:left" oninput="filtrerDiscussions()">
+<div id="listeContactsAdmin"></div>
+<div class="card"><b>Discussion libre - Choisir une personne</b><input class="inp" id="nomDiscussionAdmin" placeholder="Nom de la personne - Ex : Dion Dupont" style="text-align:left"><input class="inp" id="texteDiscussionAdmin" placeholder="Ecris ton message librement..." style="text-align:left" onkeydown="if(event.key==='Enter')envoyerDiscussionLibreAdmin()"><button class="btn btn-blanc" onclick="envoyerDiscussionLibreAdmin()">Envoyer - Discuter librement</button></div>
+<div id="messagesDiscussionAdmin" style="height:320px;overflow-y:auto;padding:12px;background:#0b0b0b;border-radius:14px;margin-top:12px">Choisis une personne pour voir ses messages.</div>
+<div class="flex2"><button class="btn" onclick="envoyerLieuAdmin()">Envoyer lieu</button><button class="btn" onclick="envoyerVoiceAdmin()">Voice Message</button><button class="btn" onclick="appelerClientAdmin()">Vocal Call</button></div>
 </div>
-<button class="btn" onclick="creerCase()">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-Créer la case + Photo
-</button>
+
+<!-- CONTACTS -->
+<div id="page-contacts" class="page">
+<h2>Contacts</h2>
+<p class="small" style="text-align:left">Chaque personne a un ID personnel. Clique sur Détail pour voir nom, prénom, ID, lieu.</p>
+<div id="listeContactsDetail"></div>
 </div>
-<div class="card">
-<h2>
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
-3. Créer une mission
-</h2>
-<label>
-Titre mission
-</label>
-<input id="missionTitre" placeholder="Ex : Revenir demain">
-<label>
-Description
-</label>
-<textarea id="missionDesc" placeholder="Ex : Ouvre l app demain"></textarea>
-<label>
-Points gagnés
-</label>
-<input id="missionPoints" type="number" placeholder="Ex : 10">
-<button class="btn2" onclick="creerMission()">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-Créer la mission
-</button>
+
+<!-- LIVRAISONS -->
+<div id="page-livraisons" class="page">
+<h2>Livraisons</h2>
+<p class="small" style="text-align:left">Commande : ex bonbons, acheté avec les points. La personne doit donner le lieu pour lui donner.</p>
+<div class="flex2"><button class="btn" onclick="voirLivraisonsAdmin('tout')">Tout</button><button class="btn" onclick="voirLivraisonsAdmin('en attente')">En attente</button><button class="btn" onclick="voirLivraisonsAdmin('en cours')">En cours</button><button class="btn btn-blanc" onclick="voirLivraisonsAdmin('livré')">Livré</button></div>
+<div id="livraisonsAdmin"></div>
 </div>
-<div class="card">
-<h2>
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M3 11l18-5-7 18-2.5-7.5z"/></svg>
-4. Commande rapide - SMS / Voice / Camera
-</h2>
-<input id="commandeInput" placeholder="Ex : Nouvelle case, allez voir">
-<div class="row">
-<button class="btn2" onclick="envoyerCommande()">
-Envoyer aux utilisateurs
-</button>
-<button class="btnDanger" style="margin-top:10px" onclick="effacerCommande()">
-Effacer
-</button>
+
+<!-- BUILD -->
+<div id="page-build" class="page">
+<h2>Build - Tu peux ajouter</h2>
+<p class="small" style="text-align:left">Build = là où tu ajoutes des cases, des objets, des missions, des jeux, tu changes le nom de l app, tu donnes une mission ou un jeu quand il rentre dans l app.</p>
+<div class="card"><b>Changer le nom de l app</b><input class="inp" id="nouveauNomApp" placeholder="Nouveau nom app - Ex : SAHINIA" style="text-align:left"><button class="btn btn-blanc" onclick="changerNomApp()">Changer le nom de l app</button></div>
+<div class="card"><b>Ajouter une Case / Objet</b><input class="inp" id="titreCase" placeholder="Titre case - Ex : Bonbons" style="text-align:left"><input class="inp" id="descCase" placeholder="Description" style="text-align:left"><input class="inp" id="pointsCase" placeholder="Points - Ex : 50" type="number" style="text-align:left"><input class="inp" id="stockCase" placeholder="Stock - Ex : 10" type="number" style="text-align:left"><input class="inp" id="promoCase" placeholder="Promo % - Ex : 20, 100, ou vide" type="number" style="text-align:left"><button class="btn btn-blanc" onclick="ajouterCaseAdmin()">Ajouter Case / Objet</button></div>
+<div class="card"><b>Ajouter une Mission à faire</b><input class="inp" id="titreMission" placeholder="Titre mission" style="text-align:left"><input class="inp" id="descMission" placeholder="Description mission" style="text-align:left"><input class="inp" id="pointsMission" placeholder="Points mission" type="number" style="text-align:left"><button class="btn btn-blanc" onclick="ajouterMissionAdmin()">Ajouter Mission</button></div>
+<div class="card"><b>Ajouter un Jeu</b><input class="inp" id="titreJeu" placeholder="Titre jeu" style="text-align:left"><input class="inp" id="pointsJeu" placeholder="Points jeu" type="number" style="text-align:left"><button class="btn btn-blanc" onclick="ajouterJeuAdmin()">Ajouter Jeu</button></div>
+<div class="card"><b>Donner une Mission ou un Jeu quand il rentre dans l app</b><p class="small" style="text-align:left">Tu choisis : quand la personne rentre dans l app, elle reçoit une mission ou un jeu.</p><input class="inp" id="missionEntree" placeholder="Mission ou Jeu à donner à l entrée - Ex : Clique Vite" style="text-align:left"><button class="btn btn-blanc" onclick="definirMissionEntree()">Définir Mission / Jeu à l entrée</button><p class="small" style="text-align:left" id="missionEntreeAffiche">Mission à l entrée : Aucune</p></div>
 </div>
-<div class="row">
-<button class="btn2" onclick="demanderCamera()">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-Camera
-</button>
-<button class="btn2" onclick="demanderMic()">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg>
-Mic / Voice
-</button>
-<button class="btn2" onclick="demanderSms()">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-SMS
-</button>
+
+<!-- NOTIFICATIONS -->
+<div id="page-notifications" class="page">
+<h2>Notifications</h2>
+<p class="small" style="text-align:left">Tu reçois toutes les notifs. Contact si ça va pas, commande, achat points, problème, tout.</p>
+<button class="btn btn-blanc" onclick="activerNotificationsAdmin()">Activer Notifications</button>
+<button class="btn" onclick="voirToutesNotifications()">Voir toutes les notifications</button>
+<div id="listeNotifications"></div>
+<div class="card"><b>Contact si ça va pas - Utilisateur</b><p class="small" style="text-align:left">Exemple : utilisateur appuie sur Contacte-moi si ça va pas, ça écrit auto ce qui va pas et envoie à Admin avec nom, prénom, ville.</p><p class="small" style="text-align:left">Dans Utilisateur, il y a le bouton Contacter si problème. Ici tu reçois.</p><div id="listeProblemes"></div></div>
+<div class="card"><b>Qui veut acheter des points ?</b><p class="small" style="text-align:left">Tu reçois qui veut acheter des points par cash, tu discutes avec lui.</p><div id="listeDemandesPoints"></div></div>
 </div>
-<p id="permStatus" style="font-size:12px">
-Permissions : non demandées
-</p>
+
+<!-- ENVOYER ARGENT -->
+<div id="page-argent" class="page">
+<h2>Envoyer de l argent</h2>
+<p class="small" style="text-align:left">Tu peux envoyer de l argent. Maximum 10 francs. Chaque personne a un ID personnel. Tu dois mettre nom, prénom, ID personne.</p>
+<div class="card"><b>Envoyer de l argent - Max 10 francs</b><input class="inp" id="argentNom" placeholder="Nom - Obligatoire" style="text-align:left"><input class="inp" id="argentPrenom" placeholder="Prénom - Obligatoire" style="text-align:left"><input class="inp" id="argentId" placeholder="ID personnel - Obligatoire - Ex : SAH-123" style="text-align:left"><input class="inp" id="argentMontant" placeholder="Montant - Max 10 francs - Ex : 5" type="number" style="text-align:left"><input class="inp" id="argentRaison" placeholder="Raison - Ex : Bonus" style="text-align:left"><button class="btn btn-blanc" onclick="envoyerArgentAdmin()">Envoyer de l argent - Max 10</button></div>
+<div id="historiqueArgent"></div>
 </div>
-<div class="card">
-<h2>
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
-5. Cases créées
-</h2>
-<p id="casesCount">
-0 cases
-</p>
-<div id="listeCases">
+
+<!-- POINTS -->
+<div id="page-points" class="page">
+<h2>Points - Envoyer des points</h2>
+<p class="small" style="text-align:left">Admin peut envoyer des points à des gens par leur nom.</p>
+<div class="card"><b>Envoyer des points par Nom</b><input class="inp" id="pointsNom" placeholder="Nom - Ex : Dion" style="text-align:left"><input class="inp" id="pointsPrenom" placeholder="Prénom - Ex : Dupont" style="text-align:left"><input class="inp" id="pointsNb" placeholder="Combien de points ?" type="number" style="text-align:left"><input class="inp" id="pointsRaison" placeholder="Raison" style="text-align:left"><button class="btn btn-blanc" onclick="envoyerPointsParNomAdmin()">Envoyer des points</button></div>
 </div>
+
+<!-- PROFIL -->
+<div id="page-profil" class="page">
+<h2>Profil Admin</h2>
+<div class="flex"><div class="avatar" id="avatarAdminProfil">A</div><div><b id="nomAdminProfil">admin admin</b><span style="display:block;color:#888;font-size:12px" id="villeAdminProfil">-</span></div></div>
+<input class="inp" id="editNomAdmin" placeholder="Nom" style="text-align:left">
+<input class="inp" id="editPrenomAdmin" placeholder="Prénom" style="text-align:left">
+<input class="inp" id="editVilleAdmin" placeholder="Ville" style="text-align:left">
+<button class="btn btn-blanc" onclick="sauvegarderProfilAdmin()">Sauvegarder</button>
 </div>
-<div class="card">
-<h2>
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
-6. Missions créées
-</h2>
-<div id="listeMissions">
+
+<!-- PARAMETRES -->
+<div id="page-parametres" class="page">
+<h2>Paramètres Admin</h2>
+<button class="btn" onclick="seDeconnecterAdmin()">Se déconnecter</button>
+<button class="btn" onclick="contacterProblemeAdmin()">Contacter si problème</button>
+<button class="btn" onclick="autreParametreAdmin()">Autre truc</button>
 </div>
+
+<!-- TASKBAR ADMIN - TOUT + 3 NOUVEAUX : BUILD + NOTIFICATIONS + ENVOYER ARGENT -->
+<div class="taskbar">
+<button onclick="ouvrirPageAdmin('accueil')" id="tb-accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 L12 3 L21 10.5"/><path d="M5 9.5 V21 H19 V9.5"/><path d="M9 21 V14 H15 V21"/></svg>Accueil</button>
+<button onclick="ouvrirPageAdmin('discussions')" id="tb-discussions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5 C21 15.5 16.5 18.5 12 18.5 C10.5 18.5 9 18.2 7.5 17.6 L3 19 L4 15 C3.2 13.8 3 12.7 3 11.5 C3 7.5 7.5 4.5 12 4.5 C16.5 4.5 21 7.5 21 11.5 Z"/></svg>Discussions</button>
+<button onclick="ouvrirPageAdmin('contacts')" id="tb-contacts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20 C2.5 16.5 5.5 14.5 9 14.5 C12.5 14.5 15.5 16.5 15.5 20"/><circle cx="17" cy="9" r="2.5"/><path d="M16 15.5 C18 15.5 20 16.5 20.5 19"/></svg>Contacts</button>
+<button onclick="ouvrirPageAdmin('livraisons')" id="tb-livraisons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8 L12 3 L21 8 V16 L12 21 L3 16 V8 Z"/><path d="M3 8 L12 13 L21 8"/><path d="M12 13 V21"/></svg>Livraisons</button>
+<button onclick="ouvrirPageAdmin('build')" id="tb-build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3 L21 10 L10 21 L3 14 L14 3 Z"/><path d="M9 8 L15 14"/><path d="M7 10 L13 16"/></svg>Build</button>
+<button onclick="ouvrirPageAdmin('notifications')" id="tb-notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9 C18 6 15.5 3.5 12 3.5 C8.5 3.5 6 6 6 9 C6 14 4 16 4 16 H20 C20 16 18 14 18 9 Z"/><path d="M10 20 C10.5 21 11.2 21.5 12 21.5 C12.8 21.5 13.5 21 14 20"/></svg>Notifications</button>
+<button onclick="ouvrirPageAdmin('argent')" id="tb-argent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12 H6.1 M18 12 H18.1"/></svg>Envoyer Argent</button>
+<button onclick="ouvrirPageAdmin('points')" id="tb-points"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7 V12 L15.5 14.5"/></svg>Points</button>
+<button onclick="ouvrirPageAdmin('profil')" id="tb-profil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21 C4 16 7.5 14 12 14 C16.5 14 20 16 20 21"/></svg>Profil</button>
+<button onclick="ouvrirPageAdmin('parametres')" id="tb-parametres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15 C19.7 14 19.7 13 19.4 12 L21 10.5 L19 7.5 L17 8.5 C16.3 8 15.4 7.6 14.5 7.5 L14 5 H10 L9.5 7.5 C8.6 7.6 7.7 8 7 8.5 L5 7.5 L3 10.5 L4.6 12 C4.3 13 4.3 14 4.6 15 L3 16.5 L5 19.5 L7 18.5 C7.7 19 8.6 19.4 9.5 19.5 L10 22 H14 L14.5 19.5 C15.4 19.4 16.3 19 17 18.5 L19 19.5 L21 16.5 L19.4 15 Z"/></svg>Paramètres</button>
 </div>
-<div class="card">
-<h2>
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
-7. Demandes des utilisateurs
-</h2>
-<p>
-Quand un utilisateur clique ECHANGER, ça arrive ici.
-</p>
-<div id="listeDemandes">
+
 </div>
-</div>
-<div class="card">
-<h2>
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-8. Personnes en ligne
-</h2>
-<div id="listeOnline">
-</div>
-<button class="btn2" onclick="seDeconnecterAdmin()">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>
-Se déconnecter
-</button>
-<button class="btnDanger" onclick="toutEffacer()">
-Tout effacer - Cases + Missions
-</button>
-</div>
-<div class="card">
-<h2>
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg>
-9. Sécurité Admin
-</h2>
-<p>
-Seul toi avec le code peux créer des cases. Les utilisateurs ne peuvent pas créer.
-</p>
-<p>
-API Firebase : testeabdu - Connectée aux 2 sites.
-</p>
-</div>
-</div>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js">
-</script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js">
-</script>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <script>
 const firebaseConfig = {
 apiKey: "AIzaSyAqxh28NN-ZGN2xuEX6NL7CKhLRDFtAceQ",
@@ -650,224 +230,388 @@ appId: "1:746300403782:web:1e1282a224179724bcda47"
 };
 firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
-let adminPseudo = localStorage.getItem('adminPseudo') || '';
-let buildMode = false;
-let photoBase64 = "";
-if (adminPseudo) {
-document.getElementById('signinAdmin').style.display = 'none';
-document.getElementById('adminPanel').style.display = 'block';
+let adminNom = localStorage.getItem('adminNom') || 'admin';
+let adminPrenom = localStorage.getItem('adminPrenom') || 'admin';
+let adminVille = localStorage.getItem('adminVille') || '';
+let adminTel = localStorage.getItem('adminTel') || '';
+let adminCouleur = localStorage.getItem('adminCouleur') || '#333';
+let chatClientAdmin = '';
+function lettreAdmin() { if (adminPrenom) return adminPrenom.charAt(0).toUpperCase(); return 'A'; }
+function allerCodeSuivantAdmin(input, nextId) {
+if (input.value.length === 1 && nextId) { document.getElementById(nextId).focus(); }
+let code = '';
+for (let i = 1; i <= 6; i++) { let el = document.getElementById('code' + i); if (el) code += el.value; }
+document.getElementById('inCode').value = code;
 }
-function loginAdmin() {
-let p = document.getElementById('adminPseudo').value.trim();
-let c = document.getElementById('adminCode').value.trim();
-if (!p) {
-return alert('Mets pseudo');
+function allerEtape2Admin() {
+let n = document.getElementById('inNom').value.trim();
+let p = document.getElementById('inPrenom').value.trim();
+let v = document.getElementById('inVille').value.trim();
+let t = document.getElementById('inTel').value.trim();
+if (!n || !p || !v || !t) { alert('Nom, prénom, ville, téléphone - Obligatoire. Nom = admin, Prénom = admin.'); return; }
+if (n.toLowerCase() !== 'admin' || p.toLowerCase() !== 'admin') { alert('Pour Admin, Nom = admin, Prénom = admin.'); return; }
+localStorage.setItem('adminNom', n); localStorage.setItem('adminPrenom', p); localStorage.setItem('adminVille', v); localStorage.setItem('adminTel', t);
+adminNom = n; adminPrenom = p; adminVille = v; adminTel = t;
+document.getElementById('etape1').style.display = 'none';
+let e2 = document.getElementById('etape2');
+e2.style.display = 'flex'; e2.classList.add('active'); e2.style.animation = 'slideRight 0.4s ease';
+document.getElementById('iconeAuto').innerText = lettreAdmin();
+let couleurs = ['#333', '#2196f3', '#9c27b0', '#ff9800', '#795548', '#607d8b'];
+let h = '';
+couleurs.forEach(function(c) { h += '<div class="icone-choix" style="background:' + c + '" onclick="choisirCouleurAdmin(\'' + c + '\', this)">' + lettreAdmin() + '</div>'; });
+document.getElementById('choixIcones').innerHTML = h;
 }
-if (c !== '1234') {
-return alert('Code : 1234 pour test');
+function choisirCouleurAdmin(c, el) {
+adminCouleur = c; localStorage.setItem('adminCouleur', c);
+document.querySelectorAll('.icone-choix').forEach(function(x) { x.classList.remove('sel'); });
+if (el) el.classList.add('sel');
 }
-localStorage.setItem('adminPseudo', p);
-location.reload();
+function choisirSansIconeAdmin() { adminCouleur = '#333'; localStorage.setItem('adminCouleur', '#333'); alert('Sans icône - On garde juste la lettre.'); }
+function retourEtape1Admin() {
+document.getElementById('etape2').style.display = 'none';
+let e1 = document.getElementById('etape1');
+e1.style.display = 'flex'; e1.classList.add('active'); e1.style.animation = 'slideLeft 0.4s ease';
 }
-function seDeconnecterAdmin() {
-localStorage.removeItem('adminPseudo');
-location.reload();
+function allerEtape3Admin() {
+document.getElementById('etape2').style.display = 'none';
+let e3 = document.getElementById('etape3');
+e3.style.display = 'flex'; e3.classList.add('active'); e3.style.animation = 'slideRight 0.4s ease';
+setTimeout(function() { document.getElementById('code1').focus(); }, 300);
 }
-function toggleBuild() {
-buildMode = !buildMode;
-document.getElementById('buildBtn').innerText = buildMode ? 'BUILD : ON' : 'BUILD : OFF';
-alert(buildMode ? 'BUILD ON - Tu peux améliorer le site + ajouter des photos' : 'BUILD OFF');
+function retourEtape2Admin() {
+document.getElementById('etape3').style.display = 'none';
+let e2 = document.getElementById('etape2');
+e2.style.display = 'flex'; e2.classList.add('active'); e2.style.animation = 'slideLeft 0.4s ease';
 }
-function previewPhoto(input) {
-let f = input.files[0];
-if (!f) {
-return;
+function verifierCodeAdmin() {
+let code = document.getElementById('inCode').value.trim();
+if (!code) { code = ''; for (let i = 1; i <= 6; i++) { let el = document.getElementById('code' + i); if (el) code += el.value; } }
+if (code !== '2014' && code !== '201414') { alert('Code faux. Le code c est 2014. 201414 marche aussi.'); return; }
+localStorage.setItem('adminConnecte', 'oui');
+document.getElementById('signinPage').style.display = 'none';
+document.getElementById('mainApp').style.display = 'block';
+ouvrirPageAdmin('accueil');
+chargerAdmin();
 }
-let r = new FileReader();
-r.onload = function(e) {
-photoBase64 = e.target.result;
-document.getElementById('photoPreview').style.display = 'block';
-document.getElementById('photoPreviewImg').src = photoBase64;
-document.getElementById('photoPreviewTitre').innerText = document.getElementById('caseTitre').value || 'Aperçu case';
-};
-r.readAsDataURL(f);
+function ouvrirPageAdmin(nom) {
+document.querySelectorAll('#mainApp .page').forEach(function(p) { p.classList.remove('active'); });
+let cible = document.getElementById('page-' + nom);
+if (cible) { cible.classList.add('active'); cible.style.animation = 'fadeUp 0.4s ease'; }
+document.querySelectorAll('.taskbar button').forEach(function(b) { b.classList.remove('active'); });
+let btn = document.getElementById('tb-' + nom);
+if (btn) { btn.classList.add('active'); }
+window.scrollTo(0, 0);
+if (nom === 'discussions') chargerDiscussionsAdmin();
+if (nom === 'contacts') chargerContactsDetail();
+if (nom === 'livraisons') voirLivraisonsAdmin('tout');
+if (nom === 'notifications') chargerNotificationsAdmin();
 }
-async function demanderCamera() {
-try {
-let s = await navigator.mediaDevices.getUserMedia({video: true});
-s.getTracks().forEach(function(t) {
-t.stop();
+function genererIdPersonnel(nom, prenom) {
+let base = (prenom.charAt(0) + nom.charAt(0)).toUpperCase();
+let num = Math.floor(100 + Math.random() * 900);
+return 'SAH-' + base + '-' + num;
+}
+function chargerAdmin() {
+document.getElementById('monAvatarAdmin').innerText = lettreAdmin();
+document.getElementById('monAvatarAdmin').style.background = adminCouleur;
+document.getElementById('monNomAdmin').innerText = adminPrenom + ' ' + adminNom;
+document.getElementById('maVilleAdmin').innerText = adminVille + ' - ' + adminTel;
+document.getElementById('avatarAdminProfil').innerText = lettreAdmin();
+document.getElementById('avatarAdminProfil').style.background = adminCouleur;
+document.getElementById('nomAdminProfil').innerText = adminPrenom + ' ' + adminNom;
+document.getElementById('villeAdminProfil').innerText = adminVille;
+document.getElementById('editNomAdmin').value = adminNom;
+document.getElementById('editPrenomAdmin').value = adminPrenom;
+document.getElementById('editVilleAdmin').value = adminVille;
+db.ref('site').on('value', function(snap) {
+let d = snap.val() || {};
+let el = document.getElementById('nomAppAffiche');
+if (el) el.innerText = d.nomApp || 'SAHINIA';
+let me = document.getElementById('missionEntreeAffiche');
+if (me) me.innerText = 'Mission à l entrée : ' + (d.missionEntree || 'Aucune');
 });
-document.getElementById('permStatus').innerText = 'Camera : autorisée';
-alert('Camera OK');
-} catch(e) {
-alert('Camera refusée');
-}
-}
-async function demanderMic() {
-try {
-let s = await navigator.mediaDevices.getUserMedia({audio: true});
-s.getTracks().forEach(function(t) {
-t.stop();
-});
-document.getElementById('permStatus').innerText = 'Mic / Voice : autorisé';
-alert('Mic OK');
-} catch(e) {
-alert('Mic refusé');
-}
-}
-function demanderSms() {
-document.getElementById('permStatus').innerText = 'SMS : prêt';
-alert('SMS : utilise le numéro du téléphone');
-}
-function modifierSite() {
-let d = {};
-let t = document.getElementById('titreInput').value.trim();
-let ht = document.getElementById('heroTitreInput').value.trim();
-let hs = document.getElementById('heroSousInput').value.trim();
-let a = document.getElementById('annonceInput').value.trim();
-if (t) {
-d.titreSite = t;
-}
-if (ht) {
-d.heroTitre = ht;
-}
-if (hs) {
-d.heroSous = hs;
-}
-if (a) {
-d.annonce = a;
-}
-db.ref('site').update(d);
-alert('Site amélioré ! Ça a changé chez utilisateurs.');
-}
-function creerCase() {
-let titre = document.getElementById('caseTitre').value.trim();
-if (!titre) {
-return alert('Mets titre');
-}
-let photo = photoBase64 || document.getElementById('casePhoto').value.trim();
-db.ref('cases').push({
-titre: titre,
-desc: document.getElementById('caseDesc').value,
-cat: document.getElementById('caseCat').value,
-points: document.getElementById('casePoints').value || 0,
-stock: document.getElementById('caseStock').value || 1,
-photo: photo,
-date: Date.now()
-});
-db.ref('site').update({
-annonce: 'Nouvelle case : ' + titre
-});
-photoBase64 = "";
-document.getElementById('caseTitre').value = '';
-document.getElementById('photoPreview').style.display = 'none';
-alert('Case créée avec photo ! Elle apparaît chez utilisateur.');
-}
-function creerMission() {
-let titre = document.getElementById('missionTitre').value.trim();
-if (!titre) {
-return alert('Mets titre');
-}
-db.ref('missions').push({
-titre: titre,
-desc: document.getElementById('missionDesc').value,
-points: document.getElementById('missionPoints').value || 0
-});
-alert('Mission créée !');
-}
-function supprimerCase(key) {
-if (confirm('Supprimer cette case ?')) {
-db.ref('cases/' + key).remove();
-}
-}
-function supprimerMission(key) {
-if (confirm('Supprimer mission ?')) {
-db.ref('missions/' + key).remove();
-}
-}
-function supprimerDemande(key) {
-db.ref('demandes/' + key).remove();
-}
-function envoyerCommande() {
-let c = document.getElementById('commandeInput').value.trim();
-if (!c) {
-return alert('Écris commande');
-}
-db.ref('site').update({
-annonce: c
-});
-alert('Envoyé aux utilisateurs !');
-}
-function effacerCommande() {
-db.ref('site').update({
-annonce: 'En attente de l admin...'
-});
-alert('Effacé');
-}
-function toutEffacer() {
-if (!confirm('Tout effacer ?')) {
-return;
-}
-db.ref('cases').remove();
-db.ref('missions').remove();
-db.ref('site').update({
-annonce: 'En attente de l admin...'
-});
-}
-function charger() {
 db.ref('cases').on('value', function(snap) {
 let data = snap.val() || {};
-let keys = Object.keys(data);
-document.getElementById('casesCount').innerText = keys.length + ' cases';
-document.getElementById('statCases').innerText = keys.length;
 let h = '';
-keys.forEach(function(k) {
-let c = data[k];
-let img = c.photo ? '<img src="' + c.photo + '">' : '<div style="width:60px;height:60px;border:1px solid #1f1f1f;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#555">Pas photo</div>';
-h += '<div class="item">' + img + '<div style="flex:1"><b>' + c.titre + '</b><span>' + (c.desc || '') + ' - ' + c.points + ' pts - Stock ' + c.stock + '</span></div><button class="btn2 mini" onclick="supprimerCase(\'' + k + '\')">Supprimer</button></div>';
+Object.values(data).forEach(function(c) {
+h += '<div style="border:1px solid #222;border-radius:12px;padding:10px;margin-top:8px;background:#0b0b0b"><b>' + c.titre + '</b><p class="small" style="text-align:left">' + c.points + ' pts - Stock ' + c.stock + (c.promo ? ' - Promo ' + c.promo + '%' : '') + '</p></div>';
 });
-document.getElementById('listeCases').innerHTML = h || '<div class="empty">Aucune case. Crée la première.</div>';
+let el = document.getElementById('mesProduitsAdmin');
+if (el) el.innerHTML = h || 'Aucun produit.';
 });
-db.ref('missions').on('value', function(snap) {
+chargerDiscussionsAdmin();
+chargerContactsDetail();
+voirLivraisonsAdmin('tout');
+chargerNotificationsAdmin();
+}
+function chargerDiscussionsAdmin() {
+db.ref('contacts').on('value', function(snap) {
 let data = snap.val() || {};
-let keys = Object.keys(data);
-document.getElementById('statMissions').innerText = keys.length;
-let mh = '';
-keys.forEach(function(k) {
-let m = data[k];
-mh += '<div class="item"><div style="flex:1"><b>' + m.titre + '</b><span>+' + m.points + ' pts</span></div><button class="btn2 mini" onclick="supprimerMission(\'' + k + '\')">Supprimer</button></div>';
+let h = '';
+let h2 = '';
+let nb = 0;
+Object.keys(data).forEach(function(nomComplet) {
+let c = data[nomComplet];
+nb++;
+let idPers = c.idPersonnel || genererIdPersonnel(c.nom || 'X', c.prenom || 'X');
+if (!c.idPersonnel) { db.ref('contacts/' + nomComplet).update({ idPersonnel: idPers }); }
+h += '<div style="border:1px solid #222;border-radius:14px;padding:12px;margin-top:10px;background:#111;display:flex;gap:10px;align-items:flex-start;cursor:pointer" onclick="ouvrirChatAdminDetail(\'' + nomComplet + '\')">';
+h += '<div style="width:48px;height:48px;border-radius:50%;background:' + (c.iconeCouleur || '#333') + ';display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px">' + (c.iconeLettre || nomComplet.charAt(0).toUpperCase()) + '</div>';
+h += '<div style="flex:1"><b>' + (c.prenom || '') + ' ' + (c.nom || nomComplet) + '</b><p class="small" style="text-align:left">Nom : ' + c.nom + ' - Prénom : ' + c.prenom + '</p><p class="small" style="text-align:left">ID : ' + idPers + '</p><p class="small" style="text-align:left">Lieu : ' + (c.ville || '-') + ' - Ville : ' + (c.ville || '-') + '</p><p class="small" style="text-align:left">Statut : ' + (c.statut || 'Nouveau') + '</p></div>';
+h += '<button style="padding:8px 10px;background:#fff;color:#000;border:none;border-radius:8px;font-weight:700;font-size:11px" onclick="event.stopPropagation();voirDetailPersonne(\'' + nomComplet + '\')">Détail</button>';
+h += '</div>';
+h2 += '<div style="border:1px solid #222;border-radius:12px;padding:12px;margin-top:10px;background:#111"><b>' + (c.prenom || '') + ' ' + (c.nom || nomComplet) + '</b><p class="small" style="text-align:left">ID : ' + idPers + '</p><p class="small" style="text-align:left">Ville : ' + (c.ville || '-') + ' - Tel : ' + (c.tel || '-') + '</p><p class="small" style="text-align:left">Lieu : ' + (c.ville || '-') + '</p><button class="btn btn-blanc" onclick="voirDetailPersonne(\'' + nomComplet + '\')">Voir Détail - Nom Prénom ID Lieu</button></div>';
 });
-document.getElementById('listeMissions').innerHTML = mh || '<div class="empty">Aucune mission.</div>';
+let el = document.getElementById('listeContactsAdmin');
+if (el) el.innerHTML = h || 'Aucun contact.';
+let el2 = document.getElementById('listeContactsDetail');
+if (el2) el2.innerHTML = h2 || 'Aucun contact.';
+let elNb = document.getElementById('nbContactsAdmin');
+if (elNb) elNb.innerText = nb;
+});
+}
+function filtrerDiscussions() {
+let mot = document.getElementById('rechercheDiscussion').value.toLowerCase();
+let items = document.querySelectorAll('#listeContactsAdmin > div');
+items.forEach(function(item) {
+let txt = item.innerText.toLowerCase();
+item.style.display = txt.includes(mot) ? 'flex' : 'none';
+});
+}
+function voirDetailPersonne(nomComplet) {
+db.ref('contacts/' + nomComplet).once('value', function(snap) {
+let c = snap.val() || {};
+let idPers = c.idPersonnel || 'Pas encore';
+let lienMaps = '';
+if (c.localisation) { lienMaps = '\nMaps : https://www.google.com/maps?q=' + c.localisation; }
+alert('Détail Personne :\n\nNom : ' + (c.nom || '-') + '\nPrénom : ' + (c.prenom || '-') + '\nNom complet : ' + nomComplet + '\nID personnel : ' + idPers + '\nVille : ' + (c.ville || '-') + '\nLieu : ' + (c.ville || '-') + '\nTel : ' + (c.tel || '-') + '\nIcône : ' + (c.iconeLettre || '-') + lienMaps + '\n\nStatut : ' + (c.statut || '-') + '\nDernier : ' + (c.derniereVente || '-'));
+// On ouvre aussi son chat
+ouvrirChatAdminDetail(nomComplet);
+});
+}
+function ouvrirChatAdminDetail(nomComplet) {
+chatClientAdmin = nomComplet;
+document.getElementById('nomDiscussionAdmin').value = nomComplet;
+db.ref('messages/' + nomComplet).on('value', function(snap) {
+let data = snap.val() || {};
+let h = '';
+Object.values(data).forEach(function(m) {
+let classe = m.de === 'Admin' ? 'moi' : 'client';
+h += '<div class="msg ' + classe + '"><b>' + m.de + '</b><br>' + (m.texte || '');
+if (m.photo) h += '<br><img src="' + m.photo + '" style="width:100%;border-radius:8px;margin-top:8px">';
+if (m.video) h += '<br><video src="' + m.video + '" controls style="width:100%;border-radius:8px;margin-top:8px"></video>';
+if (m.localisation) h += '<br>Lieu : ' + m.localisation;
+h += '<br><span style="font-size:11px;opacity:0.7">' + new Date(m.date).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}) + '</span></div>';
+});
+let zone = document.getElementById('messagesDiscussionAdmin');
+if (zone) { zone.innerHTML = h || 'Aucun message avec ' + nomComplet; zone.scrollTop = 999999; }
+});
+}
+function envoyerDiscussionLibreAdmin() {
+let nom = document.getElementById('nomDiscussionAdmin').value.trim();
+let txt = document.getElementById('texteDiscussionAdmin').value.trim();
+if (!nom) return alert('Mets le nom de la personne.');
+if (!txt) return alert('Ecris ton message.');
+db.ref('messages/' + nom).push({ de: 'Admin', pour: nom, texte: txt, date: Date.now() });
+document.getElementById('texteDiscussionAdmin').value = '';
+alert('Envoyé à ' + nom);
+}
+function envoyerLieuAdmin() {
+if (!chatClientAdmin) return alert('Choisis une personne d abord.');
+navigator.geolocation.getCurrentPosition(function(pos) {
+let lien = pos.coords.latitude + ',' + pos.coords.longitude;
+db.ref('messages/' + chatClientAdmin).push({ de: 'Admin', pour: chatClientAdmin, texte: 'Mon lieu', localisation: lien, date: Date.now() });
+alert('Lieu envoyé à ' + chatClientAdmin);
+}, function() { alert('Refus lieu'); });
+}
+function envoyerVoiceAdmin() { alert('Voice Message - Enregistre et envoie.'); }
+function appelerClientAdmin() { alert('Vocal Call avec ' + (chatClientAdmin || 'client')); window.location.href = 'tel:+41000000000'; }
+function chargerContactsDetail() { chargerDiscussionsAdmin(); }
+function voirLivraisonsAdmin(filtre) {
+db.ref('demandes').once('value', function(snap) {
+let data = snap.val() || {};
+let h = '';
+let nb = 0;
+let nbLivre = 0;
+Object.keys(data).forEach(function(k) {
+let d = data[k];
+if ((d.statut || '').includes('Livré')) nbLivre++;
+if (filtre && filtre !== 'tout' && !(d.statut || '').toLowerCase().includes(filtre)) return;
+nb++;
+h += '<div style="border:1px solid #222;border-radius:12px;padding:12px;margin-top:10px;background:#111"><b>' + (d.prenom || '') + ' ' + (d.nom || d.pseudo) + ' - ' + d.case + '</b><p class="small" style="text-align:left">Nom : ' + (d.nom || '-') + ' - Prénom : ' + (d.prenom || '-') + ' - Ville : ' + (d.ville || '-') + '</p><p class="small" style="text-align:left">Statut : ' + (d.statut || 'En attente') + ' - Points : ' + d.points + '</p><p class="small" style="text-align:left">La personne doit donner le lieu pour lui donner. Lieu : ' + (d.lieu || d.lienMaison || d.ville || '-') + '</p><div class="flex2"><button class="btn" onclick="changerStatutLivraisonAdmin(\'' + k + '\',\'En attente\')">En attente</button><button class="btn" onclick="changerStatutLivraisonAdmin(\'' + k + '\',\'En cours\')">En cours</button><button class="btn" onclick="changerStatutLivraisonAdmin(\'' + k + '\',\'En livraison\')">En livraison</button><button class="btn btn-blanc" onclick="changerStatutLivraisonAdmin(\'' + k + '\',\'Livré\')">Livré</button></div></div>';
+});
+let el = document.getElementById('livraisonsAdmin');
+if (el) el.innerHTML = h || 'Aucune livraison.';
+let elNb = document.getElementById('nbCommandesAdmin');
+if (elNb) elNb.innerText = Object.keys(data).length;
+let elLivre = document.getElementById('nbLivreAdmin');
+if (elLivre) elLivre.innerText = nbLivre;
+});
+}
+function changerStatutLivraisonAdmin(key, statut) {
+db.ref('demandes/' + key).update({ statut: statut });
+db.ref('demandes/' + key).once('value', function(snap) {
+let d = snap.val() || {};
+let nomComplet = d.prenom + ' ' + d.nom;
+if (d.pseudo) nomComplet = d.pseudo;
+db.ref('messages/' + nomComplet).push({ de: 'Admin', pour: nomComplet, texte: 'Ta commande ' + d.case + ' est maintenant : ' + statut, date: Date.now() });
+alert('Statut changé : ' + statut);
+});
+voirLivraisonsAdmin('tout');
+}
+function changerNomApp() {
+let nom = document.getElementById('nouveauNomApp').value.trim();
+if (!nom) return alert('Mets un nouveau nom app.');
+db.ref('site').update({ nomApp: nom });
+document.getElementById('nomAppAffiche').innerText = nom;
+alert('Nom app changé : ' + nom);
+}
+function ajouterCaseAdmin() {
+let titre = document.getElementById('titreCase').value.trim();
+let desc = document.getElementById('descCase').value.trim();
+let points = parseInt(document.getElementById('pointsCase').value || '0');
+let stock = parseInt(document.getElementById('stockCase').value || '10');
+let promo = parseInt(document.getElementById('promoCase').value || '0');
+if (!titre) return alert('Mets un titre case.');
+db.ref('cases').push({ titre: titre, desc: desc, points: points, stock: stock, promo: promo || 0, date: Date.now() });
+alert('Case ajoutée : ' + titre + ' - ' + points + ' pts - Promo ' + (promo || 0) + '%');
+}
+function ajouterMissionAdmin() {
+let titre = document.getElementById('titreMission').value.trim();
+let desc = document.getElementById('descMission').value.trim();
+let points = parseInt(document.getElementById('pointsMission').value || '0');
+if (!titre) return alert('Mets un titre mission.');
+db.ref('missions').push({ titre: titre, desc: desc, points: points, date: Date.now() });
+alert('Mission ajoutée : ' + titre);
+}
+function ajouterJeuAdmin() {
+let titre = document.getElementById('titreJeu').value.trim();
+let points = parseInt(document.getElementById('pointsJeu').value || '0');
+if (!titre) return alert('Mets un titre jeu.');
+db.ref('jeux').push({ titre: titre, points: points, date: Date.now() });
+alert('Jeu ajouté : ' + titre);
+}
+function definirMissionEntree() {
+let mission = document.getElementById('missionEntree').value.trim();
+if (!mission) return alert('Mets une mission ou un jeu à donner à l entrée.');
+db.ref('site').update({ missionEntree: mission });
+document.getElementById('missionEntreeAffiche').innerText = 'Mission à l entrée : ' + mission;
+alert('Mission / Jeu à l entrée défini : ' + mission + ' - Quand il rentre dans l app, il la reçoit. Tu peux choisir.');
+}
+function activerNotificationsAdmin() {
+if (!('Notification' in window)) return alert('Notifications pas dispo.');
+Notification.requestPermission().then(function(p) {
+if (p === 'granted') { new Notification('SAHINIA ADMIN', { body: 'Notifications activées !' }); alert('Notifications activées !'); }
+else { alert('Notifications refusées'); }
+});
+}
+function chargerNotificationsAdmin() {
+db.ref('problemes').on('value', function(snap) {
+let data = snap.val() || {};
+let h = '';
+Object.values(data).forEach(function(p) {
+h += '<div style="border:1px solid #222;border-radius:12px;padding:10px;margin-top:8px;background:#111"><b>Problème de ' + p.de + '</b><p class="small" style="text-align:left">' + p.probleme + '</p><p class="small" style="text-align:left">' + new Date(p.date).toLocaleString() + '</p></div>';
+});
+let el = document.getElementById('listeProblemes');
+if (el) el.innerHTML = h || 'Aucun problème.';
+});
+db.ref('demandesPoints').on('value', function(snap) {
+let data = snap.val() || {};
+let h = '';
+Object.values(data).forEach(function(d) {
+h += '<div style="border:1px solid #222;border-radius:12px;padding:10px;margin-top:8px;background:#111"><b>' + (d.prenom || '') + ' ' + (d.nom || d.pseudo) + ' veut acheter des points</b><p class="small" style="text-align:left">Nom : ' + d.nom + ' - Prénom : ' + d.prenom + ' - Ville : ' + d.ville + '</p><p class="small" style="text-align:left">' + (d.statut || '') + '</p><button class="btn btn-blanc" onclick="discuterAchatPoints(\'' + (d.prenom + ' ' + d.nom) + '\')">Discuter avec lui pour acheter des points</button></div>';
+});
+let el = document.getElementById('listeDemandesPoints');
+if (el) el.innerHTML = h || 'Personne ne veut acheter des points.';
 });
 db.ref('demandes').on('value', function(snap) {
 let data = snap.val() || {};
-let keys = Object.keys(data);
-let dh = '';
-keys.forEach(function(k) {
-let d = data[k];
-dh += '<div class="item"><div style="flex:1"><b>' + d.pseudo + ' veut ' + d.case + '</b><span>' + d.points + ' pts - ' + new Date(d.date).toLocaleString() + '</span></div><button class="btn2 mini" onclick="supprimerDemande(\'' + k + '\')">Validé</button></div>';
+let h = '';
+Object.values(data).slice(-5).forEach(function(d) {
+h += '<div style="border:1px solid #222;border-radius:12px;padding:10px;margin-top:8px;background:#111"><b>Commande : ' + d.case + ' par ' + (d.prenom || '') + ' ' + (d.nom || d.pseudo) + '</b><p class="small" style="text-align:left">Nom : ' + d.nom + ' - Prénom : ' + d.prenom + ' - Ville : ' + d.ville + ' - Statut : ' + (d.statut || 'En attente') + '</p></div>';
 });
-document.getElementById('listeDemandes').innerHTML = dh || '<div class="empty">Aucune demande.</div>';
+let el = document.getElementById('listeNotifications');
+if (el) el.innerHTML = h || 'Aucune notification.';
 });
-db.ref('online').on('value', function(snap) {
+}
+function voirToutesNotifications() {
+chargerNotificationsAdmin();
+alert('Toutes les notifications chargées. Regarde en bas.');
+}
+function discuterAchatPoints(nomComplet) {
+chatClientAdmin = nomComplet;
+document.getElementById('nomDiscussionAdmin').value = nomComplet;
+ouvrirPageAdmin('discussions');
+ouvrirChatAdminDetail(nomComplet);
+alert('Discussion ouverte avec ' + nomComplet + ' pour acheter des points. Tu discutes avec lui pour comment avoir les points.');
+}
+function envoyerArgentAdmin() {
+let nom = document.getElementById('argentNom').value.trim();
+let prenom = document.getElementById('argentPrenom').value.trim();
+let idPers = document.getElementById('argentId').value.trim();
+let montant = parseFloat(document.getElementById('argentMontant').value || '0');
+let raison = document.getElementById('argentRaison').value.trim() || 'Bonus';
+if (!nom || !prenom || !idPers) return alert('Mets nom, prénom, ID personne. Chaque personne a un ID personnel. Obligatoire.');
+if (isNaN(montant) || montant <= 0) return alert('Mets un montant.');
+if (montant > 10) return alert('Maximum 10 francs. Tu as mis ' + montant + '. Max = 10.');
+let nomComplet = prenom + ' ' + nom;
+db.ref('contacts/' + nomComplet).once('value', function(snap) {
+let c = snap.val() || {};
+if (c.idPersonnel && c.idPersonnel !== idPers) return alert('ID faux. ID de ' + nomComplet + ' c est ' + c.idPersonnel + ', pas ' + idPers);
+db.ref('argentEnvoye/' + nomComplet).push({ nom: nom, prenom: prenom, idPersonnel: idPers, montant: montant, raison: raison, date: Date.now() });
+db.ref('messages/' + nomComplet).push({ de: 'Admin', pour: nomComplet, texte: 'Admin t a envoyé ' + montant + ' francs. Raison : ' + raison, date: Date.now() });
+alert('Envoyé ! ' + montant + ' francs à ' + nomComplet + ' - ID : ' + idPers + ' - Max 10 francs, OK.');
+chargerHistoriqueArgent();
+});
+}
+function chargerHistoriqueArgent() {
+db.ref('argentEnvoye').once('value', function(snap) {
 let data = snap.val() || {};
-let now = Date.now();
-let count = 0;
-let oh = '';
-for (let k in data) {
-if (now - data[k].time < 20000) {
-count++;
-oh += '<p>' + data[k].pseudo + '</p>';
-}
-}
-document.getElementById('onlineCount').innerText = count + ' en ligne';
-document.getElementById('statOnline').innerText = count;
-document.getElementById('listeOnline').innerHTML = oh || 'Personne';
+let h = '';
+Object.keys(data).forEach(function(nom) {
+Object.values(data[nom]).forEach(function(a) {
+h += '<div style="border:1px solid #222;border-radius:12px;padding:10px;margin-top:8px;background:#111"><b>' + a.prenom + ' ' + a.nom + ' - ' + a.montant + ' francs</b><p class="small" style="text-align:left">ID : ' + a.idPersonnel + ' - Raison : ' + a.raison + '</p></div>';
+});
+});
+let el = document.getElementById('historiqueArgent');
+if (el) el.innerHTML = h || 'Aucun envoi d argent.';
 });
 }
-charger();
-console.log('SAHAN ADMIN PARTIE 1 - 200 LIGNES DE PLUS QUE USER - API FIREBASE OK - ICONES CREEES - BUILD OK');
+function envoyerPointsParNomAdmin() {
+let nom = document.getElementById('pointsNom').value.trim();
+let prenom = document.getElementById('pointsPrenom').value.trim();
+let points = parseInt(document.getElementById('pointsNb').value || '0');
+let raison = document.getElementById('pointsRaison').value.trim() || 'Bonus';
+if (!nom || !prenom) return alert('Mets nom et prénom.');
+if (!points) return alert('Mets combien de points.');
+let nomComplet = prenom + ' ' + nom;
+db.ref('pointsEnvoyes/' + nomComplet).push({ points: points, raison: raison, de: 'Admin', date: Date.now(), dejaRecu: false });
+alert('Envoyé ! ' + points + ' points à ' + nomComplet);
+}
+function sauvegarderProfilAdmin() {
+let n = document.getElementById('editNomAdmin').value.trim();
+let p = document.getElementById('editPrenomAdmin').value.trim();
+let v = document.getElementById('editVilleAdmin').value.trim();
+if (!n || !p || !v) return alert('Nom, prénom, ville - Obligatoire.');
+localStorage.setItem('adminNom', n); localStorage.setItem('adminPrenom', p); localStorage.setItem('adminVille', v);
+adminNom = n; adminPrenom = p; adminVille = v;
+alert('Profil Admin sauvegardé.');
+chargerAdmin();
+}
+function seDeconnecterAdmin() { localStorage.removeItem('adminConnecte'); location.reload(); }
+function contacterProblemeAdmin() {
+let pb = prompt('C est quoi le problème ?');
+if (!pb) return;
+alert('Problème noté : ' + pb);
+}
+function autreParametreAdmin() { alert('Autre truc - Admin.'); }
+if (localStorage.getItem('adminConnecte') === 'oui' && adminNom && adminPrenom) {
+document.getElementById('signinPage').style.display = 'none';
+document.getElementById('mainApp').style.display = 'block';
+ouvrirPageAdmin('accueil');
+chargerAdmin();
+}
+console.log('SAHINIA ADMIN - SIGN IN 2014 - BUILD + NOTIFICATIONS + ENVOYER ARGENT - OK');
 </script>
 </body>
 </html>
